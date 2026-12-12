@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يا مال العز | حكاية وطن.. من الجذور إلى القمم</title>
+    
+    <!-- الخطوط العربية الفاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tone.js للمؤثرات الصوتية السينمائية المدمجة دون الحاجة لروابط خارجية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    
+    <!-- FontAwesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- إعدادات ألوان وخطوط الهوية البصرية -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        saudi: {
+                            green: '#006C35',
+                            dark: '#041E14',
+                            emerald: '#0A3624',
+                            gold: '#C5A059',
+                            goldLight: '#E5C687',
+                            ivory: '#FBF9F5',
+                            sand: '#E8DFD1',
+                            charcoal: '#121815'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        glow: {
+                            '0%': { filter: 'drop-shadow(0 0 8px rgba(197, 160, 89, 0.4))' },
+                            '100%': { filter: 'drop-shadow(0 0 22px rgba(197, 160, 89, 0.9))' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات مخصصة للهوية السينمائية */
+        body {
+            background-color: #041E14;
+            color: #FBF9F5;
+            overflow-x: hidden;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* زخرفة هندسية نجدية/سعودية خفيفة في الخلفية */
+        .saudi-pattern {
+            background-image: radial-gradient(rgba(197, 160, 89, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(0, 108, 53, 0.15) 1px, #041E14 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* تأثير الزجاج الفاخر */
+        .glass-panel {
+            background: rgba(10, 54, 36, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(197, 160, 89, 0.25);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(10, 54, 36, 0.6) 0%, rgba(4, 30, 20, 0.85) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(197, 160, 89, 0.7);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 20px rgba(197, 160, 89, 0.15);
+        }
+
+        /* تنسيق الخريطة التفاعلية */
+        .region-path {
+            fill: #0A3624;
+            stroke: #C5A059;
+            stroke-width: 1.5;
+            transition: all 0.35s ease;
+            cursor: pointer;
+        }
+
+        .region-path:hover, .region-path.active {
+            fill: #006C35;
+            stroke: #FBF9F5;
+            stroke-width: 2.5;
+            filter: drop-shadow(0 0 12px rgba(197, 160, 89, 0.8));
+        }
+
+        .region-label {
+            pointer-events: none;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            fill: #FBF9F5;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+            transition: all 0.3s ease;
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #041E14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #006C35;
+            border-radius: 4px;
+            border: 1px solid #C5A059;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5A059;
+        }
+
+        /* تأثيرات الانتقال بين قاعات المتحف */
+        .hall-transition {
+            animation: hallFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes hallFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.97) translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="saudi-pattern selection:bg-saudi-gold selection:text-saudi-dark">
+
+    <!-- شريط التنقل العلوي الذكي -->
+    <nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500 py-3 px-4 md:px-8 border-b border-saudi-gold/20 bg-saudi-dark/80 backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- الشعار -->
+            <a href="#hero" onclick="playClickSound()" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-saudi-green to-saudi-dark border border-saudi-gold flex items-center justify-center shadow-lg group-hover:scale-105 transition">
+                    <i class="fa-solid fa-crown text-saudi-gold text-lg"></i>
+                </div>
+                <div>
+                    <span class="block text-xl font-black text-saudi-ivory tracking-wide">يا مال العز</span>
+                    <span class="block text-[11px] text-saudi-gold font-medium">حكاية وطن.. من الجذور إلى القمم</span>
+                </div>
+            </a>
+
+            <!-- روابط التنقل (سطح المكتب) -->
+            <div class="hidden lg:flex items-center gap-6 text-sm font-bold">
+                <a href="#hero" onclick="playClickSound()" class="text-saudi-ivory/80 hover:text-saudi-gold transition">الرئيسية</a>
+                <a href="#map-section" onclick="playClickSound()" class="text-saudi-ivory/80 hover:text-saudi-gold transition">خريطة الوطن</a>
+                <a href="#museum-section" onclick="playClickSound()" class="text-saudi-ivory/80 hover:text-saudi-gold transition">المتحف الوطني</a>
+                <a href="#timeline-section" onclick="playClickSound()" class="text-saudi-ivory/80 hover:text-saudi-gold transition">الرحلة الزمنية</a>
+                <a href="#participate-section" onclick="playClickSound()" class="text-saudi-ivory/80 hover:text-saudi-gold transition">اكتب للوطن</a>
+                <a href="#wall-section" onclick="playClickSound()" class="text-saudi-ivory/80 hover:text-saudi-gold transition">جدار الولاء</a>
+            </div>
+
+            <!-- أدوات التحكم (الصوت + الإدارة + قائمة الجوال) -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- التحكم بالصوت -->
+                <div class="flex items-center bg-saudi-emerald/80 border border-saudi-gold/30 rounded-full px-3 py-1.5 gap-2">
+                    <button id="audioToggleBtn" onclick="toggleAudio()" title="تشغيل/إيقاف الخلفية الصوتية" class="text-saudi-gold hover:text-white transition focus:outline-none">
+                        <i id="audioIcon" class="fa-solid fa-volume-xmark text-base"></i>
+                    </button>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5" onchange="updateVolume(this.value)" class="hidden sm:block w-16 accent-saudi-gold cursor-pointer h-1 bg-saudi-dark rounded-lg">
+                </div>
+
+                <!-- زر لوحة الإدارة -->
+                <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-full text-xs font-bold border border-saudi-gold/40 text-saudi-gold hover:bg-saudi-gold hover:text-saudi-dark transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span class="hidden sm:inline">الإدارة</span>
+                </button>
+
+                <!-- زر دليل النشر GitHub & Firebase -->
+                <button onclick="openDeploymentModal()" title="دليل النشر والاستضافة" class="px-3 py-1.5 rounded-full text-xs font-bold bg-saudi-green/40 border border-saudi-green text-saudi-ivory hover:bg-saudi-green transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-code-branch"></i>
+                    <span class="hidden md:inline">دليل النشر</span>
+                </button>
+
+                <!-- زر القائمة للجوال -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-saudi-gold hover:text-white">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobileMenu" class="hidden lg:hidden mt-3 pt-3 border-t border-saudi-gold/20 flex flex-col gap-3 text-center pb-2">
+            <a href="#hero" onclick="toggleMobileMenu()" class="py-1.5 text-saudi-ivory hover:text-saudi-gold font-bold">الرئيسية</a>
+            <a href="#map-section" onclick="toggleMobileMenu()" class="py-1.5 text-saudi-ivory hover:text-saudi-gold font-bold">خريطة الوطن (13 منطقة)</a>
+            <a href="#museum-section" onclick="toggleMobileMenu()" class="py-1.5 text-saudi-ivory hover:text-saudi-gold font-bold">المتحف الوطني السينمائي</a>
+            <a href="#timeline-section" onclick="toggleMobileMenu()" class="py-1.5 text-saudi-ivory hover:text-saudi-gold font-bold">الرحلة الزمنية التلقائية</a>
+            <a href="#participate-section" onclick="toggleMobileMenu()" class="py-1.5 text-saudi-ivory hover:text-saudi-gold font-bold">اكتب للوطن</a>
+            <a href="#wall-section" onclick="toggleMobileMenu()" class="py-1.5 text-saudi-ivory hover:text-saudi-gold font-bold">جدار الولاء</a>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         1. الواجهة الافتتاحية السينمائية (Hero Section)
+    ====================================================================== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 pb-12 px-4 overflow-hidden">
+        <!-- خلفية سينمائية متدرجة مع إضاءات ذهبية -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-saudi-green/30 via-saudi-dark to-saudi-dark z-0"></div>
+        <div class="absolute top-1/4 -right-20 w-96 h-96 bg-saudi-gold/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 -left-20 w-96 h-96 bg-saudi-green/20 rounded-full blur-3xl animate-pulse-slow"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- النصوص الافتتاحية -->
+            <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border border-saudi-gold/40 text-saudi-gold text-xs sm:text-sm font-bold tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-saudi-gold animate-ping"></span>
+                    مبادرة طلابية وطنية تفاعلية
+                </div>
+
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-l from-saudi-ivory via-saudi-goldLight to-saudi-gold leading-tight py-2 drop-shadow-lg">
+                    يا مال العز
+                </h1>
+
+                <p class="font-serif text-2xl sm:text-3xl lg:text-4xl text-saudi-goldLight leading-relaxed">
+                    «هنا وطنٌ لا يشبه الأوطان.. هنا حكاية عز لا تنتهي»
+                </p>
+
+                <p class="text-saudi-sand/90 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    انطلق في رحلة رقمية سينمائية تستكشف فيها جذور المجد، وتتجول بين مناطق المملكة الثلاث عشرة، وتعيش تجربة المتحف الوطني من التأسيس وحتى آفاق رؤية 2030.
+                </p>
+
+                <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                    <a href="#map-section" onclick="startJourneyExperience()" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-l from-saudi-gold to-saudi-goldLight text-saudi-dark font-black text-lg shadow-[0_0_30px_rgba(197,160,89,0.4)] hover:shadow-[0_0_45px_rgba(197,160,89,0.7)] hover:scale-105 transition-all duration-300">
+                        <span>ابدأ رحلتك</span>
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1.5 transition-transform"></i>
+                    </a>
+                    
+                    <button onclick="toggleAudio()" class="inline-flex items-center gap-2 px-6 py-4 rounded-2xl glass-panel text-saudi-ivory font-bold hover:border-saudi-gold transition">
+                        <i class="fa-solid fa-music text-saudi-gold"></i>
+                        <span>تفعيل الأجواء الصوتية</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- خريطة المملكة بتأثير بصري مضيء في الواجهة -->
+            <div class="lg:col-span-5 flex justify-center items-center">
+                <div class="relative w-full max-w-md aspect-square flex items-center justify-center animate-float">
+                    <!-- هالة ضوئية خلف الخريطة -->
+                    <div class="absolute inset-4 rounded-full border border-saudi-gold/20 animate-spin" style="animation-duration: 30s;"></div>
+                    <div class="absolute inset-10 rounded-full border border-dashed border-saudi-green/40 animate-spin" style="animation-duration: 20s; animation-direction: reverse;"></div>
+                    
+                    <!-- رسم SVG مضيء لحدود المملكة -->
+                    <svg viewBox="0 0 600 520" class="w-full h-full animate-glow drop-shadow-2xl">
+                        <defs>
+                            <linearGradient id="heroMapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#006C35" stop-opacity="0.9"/>
+                                <stop offset="50%" stop-color="#0A3624" stop-opacity="0.95"/>
+                                <stop offset="100%" stop-color="#C5A059" stop-opacity="0.85"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- شكل حدود المملكة العربية السعودية المضيء -->
+                        <path d="M125,85 L165,65 L210,80 L250,60 L305,95 L360,135 L415,180 L455,215 L485,220 L515,275 L500,340 L430,365 L350,390 L285,425 L235,445 L215,430 L195,440 L175,400 L150,350 L125,295 L105,235 L85,175 L95,120 Z" 
+                              fill="url(#heroMapGrad)" 
+                              stroke="#E5C687" 
+                              stroke-width="3"
+                              stroke-linejoin="round"/>
+                        <!-- نقاط ضوئية تمثل المدن الرئيسية -->
+                        <circle cx="315" cy="245" r="6" fill="#FBF9F5" class="animate-ping"/>
+                        <circle cx="315" cy="245" r="4" fill="#C5A059"/>
+                        <circle cx="155" cy="315" r="5" fill="#C5A059"/>
+                        <circle cx="145" cy="245" r="5" fill="#C5A059"/>
+                        <circle cx="425" cy="215" r="5" fill="#C5A059"/>
+                        <circle cx="110" cy="135" r="4" fill="#C5A059"/>
+                        <circle cx="215" cy="405" r="4" fill="#C5A059"/>
+                    </svg>
+
+                    <!-- شارة تفاعلية عائمة -->
+                    <div class="absolute bottom-4 glass-panel px-4 py-2 rounded-xl border border-saudi-gold/40 text-center">
+                        <span class="text-xs text-saudi-gold font-bold block">13 منطقة إدارية</span>
+                        <span class="text-[11px] text-saudi-ivory/80">تاريخ عريق ومستقبل واعد</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         2. الخريطة التفاعلية للمملكة العربية السعودية (13 منطقة إدارية)
+    ====================================================================== -->
+    <section id="map-section" class="py-20 px-4 relative border-t border-saudi-gold/15 bg-saudi-dark/60">
+        <div class="max-w-7xl mx-auto">
+            <!-- عنوان القسم -->
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="text-saudi-gold font-bold text-sm tracking-widest uppercase">استكشف أرجاء الوطن</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-saudi-ivory">الخريطة التفاعلية للمملكة</h2>
+                <p class="text-saudi-sand/80 text-sm sm:text-base">
+                    اضغط على أي منطقة من المناطق الإدارية الثلاث عشرة لاستعراض تاريخها، معالمها، جغرافيتها، ورسائل الحب الموجهة إليها.
+                </p>
+            </div>
+
+            <!-- تخطيط الخريطة وبطاقة التفاصيل -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- حاوية خريطة SVG التفاعلية -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 relative shadow-2xl">
+                    <div class="flex items-center justify-between mb-4 border-b border-saudi-gold/20 pb-3">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot text-saudi-gold"></i>
+                            <span class="font-bold text-sm text-saudi-ivory">اختر المنطقة من الخريطة أو القائمة</span>
+                        </div>
+                        <span id="hoveredRegionBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-saudi-gold/20 text-saudi-gold border border-saudi-gold/40">
+                            منطقة الرياض
+                        </span>
+                    </div>
+
+                    <!-- خريطة SVG مقسمة إلى 13 منطقة إدارية تفاعلية دقيقة جغرافياً -->
+                    <div class="relative w-full aspect-[4/3] flex items-center justify-center overflow-hidden rounded-2xl bg-saudi-charcoal/50 p-2">
+                        <svg id="saudiInteractiveMap" viewBox="0 0 800 650" class="w-full h-full select-none">
+                            <!-- 1. منطقة تبوك (الشمال الغربي) -->
+                            <g onclick="selectRegion('tabuk')" onmouseenter="hoverRegion('منطقة تبوك')" class="region-group">
+                                <path id="path-tabuk" class="region-path" d="M85,120 L145,105 L185,145 L175,205 L135,235 L95,190 Z" />
+                                <text x="135" y="170" font-size="13" text-anchor="middle" class="region-label">تبوك</text>
+                            </g>
+
+                            <!-- 2. منطقة الجوف (الشمال) -->
+                            <g onclick="selectRegion('jawf')" onmouseenter="hoverRegion('منطقة الجوف')" class="region-group">
+                                <path id="path-jawf" class="region-path" d="M145,105 L235,75 L275,115 L245,165 L185,145 Z" />
+                                <text x="210" y="125" font-size="13" text-anchor="middle" class="region-label">الجوف</text>
+                            </g>
+
+                            <!-- 3. منطقة الحدود الشمالية (أقصى الشمال والشمال الشرقي) -->
+                            <g onclick="selectRegion('northern')" onmouseenter="hoverRegion('منطقة الحدود الشمالية')" class="region-group">
+                                <path id="path-northern" class="region-path" d="M235,75 L345,95 L445,165 L410,200 L335,160 L275,115 Z" />
+                                <text x="345" y="140" font-size="12" text-anchor="middle" class="region-label">الحدود الشمالية</text>
+                            </g>
+
+                            <!-- 4. منطقة حائل (شمال الوسط) -->
+                            <g onclick="selectRegion('hail')" onmouseenter="hoverRegion('منطقة حائل')" class="region-group">
+                                <path id="path-hail" class="region-path" d="M185,145 L245,165 L335,160 L345,220 L265,240 L215,215 L175,205 Z" />
+                                <text x="260" y="198" font-size="14" text-anchor="middle" class="region-label">حائل</text>
+                            </g>
+
+                            <!-- 5. منطقة القصيم (قلب المملكة) -->
+                            <g onclick="selectRegion('qassim')" onmouseenter="hoverRegion('منطقة القصيم')" class="region-group">
+                                <path id="path-qassim" class="region-path" d="M265,240 L345,220 L385,255 L350,295 L285,285 Z" />
+                                <text x="328" y="262" font-size="13" text-anchor="middle" class="region-label">القصيم</text>
+                            </g>
+
+                            <!-- 6. منطقة المدينة المنورة (الغرب) -->
+                            <g onclick="selectRegion('madinah')" onmouseenter="hoverRegion('منطقة المدينة المنورة')" class="region-group">
+                                <path id="path-madinah" class="region-path" d="M135,235 L175,205 L215,215 L265,240 L285,285 L235,345 L165,335 L140,285 Z" />
+                                <text x="205" y="285" font-size="13" text-anchor="middle" class="region-label">المدينة المنورة</text>
+                            </g>
+
+                            <!-- 7. منطقة الرياض (الوسط والجنوب الأوسط) -->
+                            <g onclick="selectRegion('riyadh')" onmouseenter="hoverRegion('منطقة الرياض')" class="region-group">
+                                <path id="path-riyadh" class="region-path active" d="M345,220 L410,200 L465,245 L475,365 L415,435 L315,430 L285,355 L285,285 L350,295 L385,255 Z" />
+                                <text x="385" y="335" font-size="16" text-anchor="middle" class="region-label">الرياض</text>
+                            </g>
+
+                            <!-- 8. المنطقة الشرقية (الشرق والربع الخالي) -->
+                            <g onclick="selectRegion('eastern')" onmouseenter="hoverRegion('المنطقة الشرقية')" class="region-group">
+                                <path id="path-eastern" class="region-path" d="M410,200 L445,165 L535,235 L585,295 L685,345 L665,455 L495,485 L415,435 L475,365 L465,245 Z" />
+                                <text x="545" y="340" font-size="15" text-anchor="middle" class="region-label">المنطقة الشرقية</text>
+                            </g>
+
+                            <!-- 9. منطقة مكة المكرمة (الغرب والجنوب الغربي) -->
+                            <g onclick="selectRegion('makkah')" onmouseenter="hoverRegion('منطقة مكة المكرمة')" class="region-group">
+                                <path id="path-makkah" class="region-path" d="M165,335 L235,345 L285,355 L295,415 L245,455 L205,435 L180,385 Z" />
+                                <text x="232" y="395" font-size="13" text-anchor="middle" class="region-label">مكة المكرمة</text>
+                            </g>
+
+                            <!-- 10. منطقة الباحة (الجنوب الغربي) -->
+                            <g onclick="selectRegion('bahah')" onmouseenter="hoverRegion('منطقة الباحة')" class="region-group">
+                                <path id="path-bahah" class="region-path" d="M225,445 L255,445 L260,475 L230,475 Z" />
+                                <text x="243" y="464" font-size="10" text-anchor="middle" class="region-label">الباحة</text>
+                            </g>
+
+                            <!-- 11. منطقة عسير (الجنوب الغربي) -->
+                            <g onclick="selectRegion('asir')" onmouseenter="hoverRegion('منطقة عسير')" class="region-group">
+                                <path id="path-asir" class="region-path" d="M255,445 L315,430 L335,495 L285,535 L250,515 L260,475 Z" />
+                                <text x="292" y="485" font-size="13" text-anchor="middle" class="region-label">عسير</text>
+                            </g>
+
+                            <!-- 12. منطقة جازان (أقصى الجنوب الغربي) -->
+                            <g onclick="selectRegion('jazan')" onmouseenter="hoverRegion('منطقة جازان')" class="region-group">
+                                <path id="path-jazan" class="region-path" d="M245,515 L285,535 L275,575 L240,560 Z" />
+                                <text x="262" y="550" font-size="11" text-anchor="middle" class="region-label">جازان</text>
+                            </g>
+
+                            <!-- 13. منطقة نجران (الجنوب) -->
+                            <g onclick="selectRegion('najran')" onmouseenter="hoverRegion('منطقة نجران')" class="region-group">
+                                <path id="path-najran" class="region-path" d="M315,430 L415,435 L495,485 L435,545 L335,535 L335,495 Z" />
+                                <text x="395" y="495" font-size="14" text-anchor="middle" class="region-label">نجران</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- أزرار سريعة للمناطق (تسهل التصفح على الجوال والآيباد) -->
+                    <div class="mt-4">
+                        <p class="text-xs text-saudi-gold mb-2 font-bold">الوصول السريع للمناطق الإدارية (13):</p>
+                        <div id="regionPillsContainer" class="flex flex-wrap gap-1.5">
+                            <!-- يتم تعبئتها ديناميكياً عبر JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- لوحة عرض تفاصيل المنطقة المختارة -->
+                <div class="lg:col-span-5 glass-card rounded-3xl overflow-hidden shadow-2xl border border-saudi-gold/30">
+                    <!-- صورة المنطقة -->
+                    <div class="relative h-56 sm:h-64 w-full overflow-hidden bg-saudi-emerald">
+                        <img id="regionImage" src="" alt="صورة المنطقة" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-saudi-dark via-saudi-dark/40 to-transparent"></div>
+                        
+                        <!-- شارة عدد الرسائل للمنطقة -->
+                        <div class="absolute top-4 left-4 glass-panel px-3 py-1.5 rounded-full flex items-center gap-2 border border-saudi-gold/50">
+                            <i class="fa-solid fa-heart text-saudi-gold text-xs"></i>
+                            <span id="regionMsgCount" class="text-xs font-bold text-saudi-ivory">0 مشاركة وطنية</span>
+                        </div>
+
+                        <div class="absolute bottom-4 right-5 left-5">
+                            <span id="regionCapitalBadge" class="inline-block px-2.5 py-0.5 rounded bg-saudi-gold text-saudi-dark text-xs font-black mb-1">العاصمة الإدارية</span>
+                            <h3 id="regionTitle" class="text-2xl sm:text-3xl font-black text-saudi-ivory">منطقة الرياض</h3>
+                        </div>
+                    </div>
+
+                    <!-- محتوى المنطقة التفصيلي -->
+                    <div class="p-5 sm:p-6 space-y-4">
+                        <!-- النبذة التاريخية -->
+                        <div>
+                            <h4 class="text-xs font-bold text-saudi-gold uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-landmark"></i> النبذة التاريخية
+                            </h4>
+                            <p id="regionHistory" class="text-sm text-saudi-sand/90 leading-relaxed"></p>
+                        </div>
+
+                        <!-- المعلومات الجغرافية -->
+                        <div class="grid grid-cols-2 gap-3 bg-saudi-dark/60 p-3 rounded-2xl border border-saudi-gold/15">
+                            <div>
+                                <span class="block text-[11px] text-saudi-gold">الموقع الجغرافي</span>
+                                <span id="regionGeo" class="text-xs font-bold text-saudi-ivory"></span>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] text-saudi-gold">أبرز المعالم</span>
+                                <span id="regionLandmarks" class="text-xs font-bold text-saudi-ivory"></span>
+                            </div>
+                        </div>
+
+                        <!-- معلومة مميزة -->
+                        <div class="bg-saudi-green/20 border-r-4 border-saudi-gold p-3 rounded-l-xl">
+                            <span class="block text-xs font-bold text-saudi-gold mb-0.5">معلومة مميزة:</span>
+                            <p id="regionFact" class="text-xs sm:text-sm text-saudi-ivory/95"></p>
+                        </div>
+
+                        <!-- رسائل المشاركين الخاصة بالمنطقة -->
+                        <div class="pt-2 border-t border-saudi-gold/20">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-saudi-gold">أحدث رسائل الزوار لهذه المنطقة:</span>
+                                <a href="#participate-section" onclick="preselectRegionInForm()" class="text-xs text-saudi-goldLight hover:underline font-bold">+ أضف رسالتك للمنطقة</a>
+                            </div>
+                            <div id="regionMessagesList" class="space-y-2 max-h-36 overflow-y-auto pr-1">
+                                <!-- تُعرض هنا رسائل المنطقة -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. المتحف الوطني السينمائي (5 قاعات مستقلة)
+    ====================================================================== -->
+    <section id="museum-section" class="py-20 px-4 relative border-t border-saudi-gold/15">
+        <div class="max-w-7xl mx-auto">
+            <!-- رأس قسم المتحف -->
+            <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+                <span class="text-saudi-gold font-bold text-sm tracking-widest">تجربة بصرية تفاعلية</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-saudi-ivory">المتحف الوطني السينمائي</h2>
+                <p class="text-saudi-sand/80 text-sm sm:text-base">
+                    تجول بين خمس قاعات وطنية مستقلة؛ كل قاعة تروي فصلاً خالداً من مسيرة المجد والعطاء السعودي.
+                </p>
+            </div>
+
+            <!-- شريط التنقل بين القاعات الخمس (مؤشر الموقع) -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
+                <button onclick="enterMuseumHall(0)" id="hall-tab-0" class="hall-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all border border-saudi-gold bg-saudi-gold text-saudi-dark shadow-lg">
+                    1. جذور المجد
+                </button>
+                <button onclick="enterMuseumHall(1)" id="hall-tab-1" class="hall-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all border border-saudi-gold/30 glass-panel text-saudi-ivory hover:border-saudi-gold">
+                    2. حماة الوطن
+                </button>
+                <button onclick="enterMuseumHall(2)" id="hall-tab-2" class="hall-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all border border-saudi-gold/30 glass-panel text-saudi-ivory hover:border-saudi-gold">
+                    3. وطن الإنجازات
+                </button>
+                <button onclick="enterMuseumHall(3)" id="hall-tab-3" class="hall-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all border border-saudi-gold/30 glass-panel text-saudi-ivory hover:border-saudi-gold">
+                    4. الإنسان السعودي
+                </button>
+                <button onclick="enterMuseumHall(4)" id="hall-tab-4" class="hall-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all border border-saudi-gold/30 glass-panel text-saudi-ivory hover:border-saudi-gold">
+                    5. آفاق العز
+                </button>
+            </div>
+
+            <!-- مسرح عرض القاعة النشطة -->
+            <div id="museumStage" class="relative rounded-3xl overflow-hidden border border-saudi-gold/40 shadow-2xl min-h-[540px] flex flex-col justify-between transition-all duration-700">
+                <!-- صورة خلفية القاعة مع طبقة تعتيم سينمائية -->
+                <img id="hallBgImage" src="" alt="خلفية القاعة" class="absolute inset-0 w-full h-full object-cover transition-all duration-1000 scale-105">
+                <div id="hallOverlay" class="absolute inset-0 bg-gradient-to-t from-saudi-dark via-saudi-dark/80 to-saudi-dark/40"></div>
+
+                <!-- الشريط العلوي داخل القاعة -->
+                <div class="relative z-10 p-5 sm:p-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/10">
+                    <div class="flex items-center gap-3">
+                        <span id="hallNumberBadge" class="w-10 h-10 rounded-full bg-saudi-gold text-saudi-dark font-black flex items-center justify-center text-lg shadow">1</span>
+                        <div>
+                            <span id="hallSubtitle" class="text-xs text-saudi-gold font-bold block">القاعة الأولى من خمس قاعات</span>
+                            <h3 id="hallTitle" class="text-2xl sm:text-4xl font-black text-white">جذور المجد</h3>
+                        </div>
+                    </div>
+
+                    <button onclick="toggleHallsOverview()" class="px-4 py-2 rounded-xl glass-panel text-xs font-bold text-saudi-ivory hover:bg-saudi-gold hover:text-saudi-dark transition flex items-center gap-2">
+                        <i class="fa-solid fa-grip"></i>
+                        <span>دليل القاعات</span>
+                    </button>
+                </div>
+
+                <!-- المحتوى الرئيسي للقاعة -->
+                <div id="hallContentBox" class="relative z-10 p-5 sm:p-10 my-auto hall-transition">
+                    <div class="max-w-4xl space-y-6">
+                        <p id="hallDescription" class="text-base sm:text-xl text-saudi-ivory/95 leading-relaxed font-medium">
+                            <!-- وصف القاعة -->
+                        </p>
+
+                        <!-- بطاقات المحاور التفاعلية داخل القاعة -->
+                        <div id="hallHighlightsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+                            <!-- تُملأ ديناميكياً حسب القاعة -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شريط التحكم السفلي (السابق / المؤشر / التالي) -->
+                <div class="relative z-10 p-5 sm:p-6 bg-saudi-dark/90 backdrop-blur-md border-t border-saudi-gold/20 flex items-center justify-between">
+                    <button onclick="prevMuseumHall()" class="px-5 py-2.5 rounded-xl glass-panel text-sm font-bold text-saudi-ivory hover:border-saudi-gold transition flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <span>القاعة السابقة</span>
+                    </button>
+
+                    <!-- نقاط المؤشر -->
+                    <div class="flex items-center gap-2">
+                        <span id="hallDot-0" class="w-3 h-3 rounded-full bg-saudi-gold transition-all"></span>
+                        <span id="hallDot-1" class="w-2.5 h-2.5 rounded-full bg-white/30 transition-all"></span>
+                        <span id="hallDot-2" class="w-2.5 h-2.5 rounded-full bg-white/30 transition-all"></span>
+                        <span id="hallDot-3" class="w-2.5 h-2.5 rounded-full bg-white/30 transition-all"></span>
+                        <span id="hallDot-4" class="w-2.5 h-2.5 rounded-full bg-white/30 transition-all"></span>
+                    </div>
+
+                    <button onclick="nextMuseumHall()" class="px-5 py-2.5 rounded-xl bg-saudi-gold text-saudi-dark text-sm font-black hover:bg-saudi-goldLight transition flex items-center gap-2 shadow-lg">
+                        <span>القاعة التالية</span>
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                </div>
+
+                <!-- نافذة قائمة القاعات السريعة (مخفية افتراضياً) -->
+                <div id="hallsOverviewOverlay" class="hidden absolute inset-0 z-20 bg-saudi-dark/95 backdrop-blur-xl p-6 sm:p-10 flex flex-col justify-between">
+                    <div class="flex items-center justify-between border-b border-saudi-gold/30 pb-4">
+                        <h4 class="text-2xl font-black text-saudi-gold">قاعات المتحف الوطني الخمس</h4>
+                        <button onclick="toggleHallsOverview()" class="w-10 h-10 rounded-full glass-panel text-saudi-ivory hover:text-saudi-gold flex items-center justify-center">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+                    <div id="hallsOverviewCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-auto py-4 overflow-y-auto">
+                        <!-- تُملأ ديناميكياً -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. الرحلة الزمنية التلقائية (الماضي -> الحاضر -> المستقبل)
+    ====================================================================== -->
+    <section id="timeline-section" class="py-20 px-4 relative border-t border-saudi-gold/15 bg-gradient-to-b from-saudi-dark via-saudi-emerald/30 to-saudi-dark">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+                <span class="text-saudi-gold font-bold text-sm tracking-widest">عرض سينمائي متسلسل</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-saudi-ivory">الرحلة الزمنية التلقائية</h2>
+                <p class="text-saudi-sand/80 text-sm sm:text-base">
+                    عِش تسلسل الزمن السعودي من تأسيس الدولة وتوحيدها، مروراً بنهضة الحاضر، وصولاً إلى طموحات المستقبل.
+                </p>
+            </div>
+
+            <!-- حاوية العرض الزمني -->
+            <div class="glass-card rounded-3xl overflow-hidden border border-saudi-gold/40 shadow-2xl">
+                <!-- شريط التقدم الزمني العلوي -->
+                <div class="grid grid-cols-3 bg-saudi-dark/90 border-b border-saudi-gold/20">
+                    <div id="era-step-0" class="p-4 text-center border-b-4 border-saudi-gold transition-all">
+                        <span class="block text-xs text-saudi-gold font-bold">المرحلة الأولى</span>
+                        <span class="text-base sm:text-lg font-black text-white">الماضي والتأسيس</span>
+                    </div>
+                    <div id="era-step-1" class="p-4 text-center border-b-4 border-transparent opacity-50 transition-all">
+                        <span class="block text-xs text-saudi-gold font-bold">المرحلة الثانية</span>
+                        <span class="text-base sm:text-lg font-black text-white">الحاضر والنهضة</span>
+                    </div>
+                    <div id="era-step-2" class="p-4 text-center border-b-4 border-transparent opacity-50 transition-all">
+                        <span class="block text-xs text-saudi-gold font-bold">المرحلة الثالثة</span>
+                        <span class="text-base sm:text-lg font-black text-white">المستقبل ورؤية 2030</span>
+                    </div>
+                </div>
+
+                <!-- شريط عداد الوقت للقراءة -->
+                <div class="w-full h-1.5 bg-saudi-dark">
+                    <div id="timelineProgressBar" class="h-full bg-gradient-to-l from-saudi-gold to-saudi-green w-0 transition-all duration-100"></div>
+                </div>
+
+                <!-- مشهد المرحلة الزمنية -->
+                <div class="relative min-h-[420px] p-6 sm:p-12 flex flex-col justify-center items-center text-center">
+                    <img id="eraBgImg" src="" alt="مشهد زمني" class="absolute inset-0 w-full h-full object-cover opacity-25 transition-all duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-saudi-dark via-saudi-dark/75 to-saudi-dark/60"></div>
+
+                    <div id="eraContent" class="relative z-10 max-w-3xl space-y-5">
+                        <span id="eraYearBadge" class="inline-block px-4 py-1 rounded-full bg-saudi-gold/20 border border-saudi-gold text-saudi-gold font-black text-sm">
+                            1727م - 1932م
+                        </span>
+                        <h3 id="eraTitle" class="text-3xl sm:text-5xl font-black text-saudi-ivory leading-tight">
+                            جذور راسخة وتوحيد عظيم
+                        </h3>
+                        <p id="eraDescription" class="text-base sm:text-xl text-saudi-sand leading-relaxed">
+                            بدأت الحكاية من الدرعية عام 1727م على يد الإمام محمد بن سعود، وتواصلت مسيرة البناء حتى أتم الملك عبدالعزيز بن عبدالرحمن آل سعود توحيد المملكة العربية السعودية عام 1932م تحت راية التوحيد.
+                        </p>
+                        <div id="eraQuote" class="font-serif text-xl sm:text-2xl text-saudi-goldLight pt-2">
+                            «من هنا بدأت المسيرة، وعلى هذه الأرض ترسخت قيم الوحدة والعدل»
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم بالرحلة الزمنية -->
+                <div class="p-4 sm:p-6 bg-saudi-dark/95 border-t border-saudi-gold/20 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <button id="timelineStartBtn" onclick="startTimeline()" class="px-6 py-2.5 rounded-xl bg-saudi-green hover:bg-saudi-green/80 text-white font-bold text-sm flex items-center gap-2 shadow transition">
+                        <i class="fa-solid fa-play"></i>
+                        <span>بدء الرحلة التلقائية</span>
+                    </button>
+
+                    <button id="timelinePauseBtn" onclick="togglePauseTimeline()" class="hidden px-6 py-2.5 rounded-xl bg-saudi-gold text-saudi-dark font-bold text-sm flex items-center gap-2 shadow transition">
+                        <i id="pauseIcon" class="fa-solid fa-pause"></i>
+                        <span id="pauseText">إيقاف مؤقت</span>
+                    </button>
+
+                    <button onclick="skipTimelineStage()" class="px-5 py-2.5 rounded-xl glass-panel text-saudi-ivory hover:border-saudi-gold font-bold text-sm flex items-center gap-2 transition">
+                        <i class="fa-solid fa-forward-step"></i>
+                        <span>تخطي المرحلة</span>
+                    </button>
+
+                    <button onclick="restartTimeline()" class="px-5 py-2.5 rounded-xl glass-panel text-saudi-sand hover:text-white font-bold text-sm flex items-center gap-2 transition">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>إعادة من البداية</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. المشاركة الوطنية (اكتب للوطن) + 6. جدار الولاء
+    ====================================================================== -->
+    <section id="participate-section" class="py-20 px-4 relative border-t border-saudi-gold/15">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <!-- نموذج: اكتب للوطن -->
+            <div class="lg:col-span-5">
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border border-saudi-gold/40 sticky top-24">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-saudi-gold/20 border border-saudi-gold flex items-center justify-center text-saudi-gold text-xl">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-black text-saudi-ivory">اكتب للوطن</h2>
+                            <p class="text-xs text-saudi-gold font-medium">سطّر مشاعرك واعتزازك بالمملكة العربية السعودية</p>
+                        </div>
+                    </div>
+
+                    <form id="pledgeForm" onsubmit="handlePledgeSubmit(event)" class="space-y-4">
+                        <!-- الاسم (اختياري) -->
+                        <div>
+                            <label class="block text-xs font-bold text-saudi-sand mb-1.5">الاسم (اختياري)</label>
+                            <input type="text" id="senderName" maxlength="40" placeholder="مثال: سارة الشمري / أو اتركه فارغاً (محب للوطن)" class="w-full px-4 py-3 rounded-xl bg-saudi-dark/80 border border-saudi-gold/30 text-saudi-ivory text-sm focus:border-saudi-gold focus:outline-none">
+                        </div>
+
+                        <!-- المنطقة (اختياري - 13 منطقة) -->
+                        <div>
+                            <label class="block text-xs font-bold text-saudi-sand mb-1.5">المنطقة (اختياري)</label>
+                            <select id="senderRegion" class="w-full px-4 py-3 rounded-xl bg-saudi-dark/80 border border-saudi-gold/30 text-saudi-ivory text-sm focus:border-saudi-gold focus:outline-none">
+                                <option value="">كل مناطق المملكة</option>
+                                <option value="riyadh">منطقة الرياض</option>
+                                <option value="makkah">منطقة مكة المكرمة</option>
+                                <option value="madinah">منطقة المدينة المنورة</option>
+                                <option value="eastern">المنطقة الشرقية</option>
+                                <option value="qassim">منطقة القصيم</option>
+                                <option value="asir">منطقة عسير</option>
+                                <option value="tabuk">منطقة تبوك</option>
+                                <option value="hail">منطقة حائل</option>
+                                <option value="northern">منطقة الحدود الشمالية</option>
+                                <option value="jazan">منطقة جازان</option>
+                                <option value="najran">منطقة نجران</option>
+                                <option value="bahah">منطقة الباحة</option>
+                                <option value="jawf">منطقة الجوف</option>
+                            </select>
+                        </div>
+
+                        <!-- تصنيف الرسالة -->
+                        <div>
+                            <label class="block text-xs font-bold text-saudi-sand mb-1.5">تصنيف الرسالة</label>
+                            <select id="messageCategory" required class="w-full px-4 py-3 rounded-xl bg-saudi-dark/80 border border-saudi-gold/30 text-saudi-ivory text-sm focus:border-saudi-gold focus:outline-none">
+                                <option value="رسالة حب واعتزاز">رسالة حب واعتزاز</option>
+                                <option value="رسالة شكر وامتنان">رسالة شكر وامتنان</option>
+                                <option value="أمنية للوطن">أمنية للوطن</option>
+                                <option value="كلمة تعبّر عن الهوية الوطنية">كلمة تعبّر عن الهوية الوطنية</option>
+                            </select>
+                        </div>
+
+                        <!-- نص الرسالة -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label class="text-xs font-bold text-saudi-sand">رسالتك للوطن <span class="text-saudi-gold">*</span></label>
+                                <span id="charCounter" class="text-[11px] text-saudi-gold">0 / 280</span>
+                            </div>
+                            <textarea id="messageText" rows="4" maxlength="280" required oninput="updateCharCount(this)" placeholder="اكتب هنا كلماتك الصادقة في حب المملكة وقيادتها وشعبها..." class="w-full px-4 py-3 rounded-xl bg-saudi-dark/80 border border-saudi-gold/30 text-saudi-ivory text-sm focus:border-saudi-gold focus:outline-none resize-none"></textarea>
+                        </div>
+
+                        <!-- تنبيه المراجعة -->
+                        <div class="flex items-start gap-2 text-[11px] text-saudi-sand/80 bg-saudi-dark/50 p-2.5 rounded-lg">
+                            <i class="fa-solid fa-circle-info text-saudi-gold mt-0.5"></i>
+                            <span>تُراجع جميع المشاركات من قِبل إدارة المبادرة لضمان جودتها وملاءمتها قبل نشرها على جدار الولاء.</span>
+                        </div>
+
+                        <!-- زر الإرسال -->
+                        <button type="submit" id="submitPledgeBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-saudi-gold to-saudi-goldLight text-saudi-dark font-black text-base shadow-lg hover:shadow-saudi-gold/30 hover:scale-[1.01] transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>أرسل رسالتك للوطن</span>
+                        </button>
+                    </form>
+
+                    <!-- صندوق رسائل النظام (نجاح / خطأ) -->
+                    <div id="formFeedback" class="hidden mt-4 p-4 rounded-xl text-sm font-bold text-center"></div>
+                </div>
+            </div>
+
+            <!-- جدار الولاء – أصوات من الوطن -->
+            <div id="wall-section" class="lg:col-span-7 space-y-6">
+                <div class="flex flex-wrap items-end justify-between gap-4 border-b border-saudi-gold/25 pb-4">
+                    <div>
+                        <span class="text-saudi-gold font-bold text-xs tracking-wider">مشاركات معتمدة من أبناء وبنات الوطن</span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-saudi-ivory mt-1">جدار الولاء – أصوات من الوطن</h2>
+                    </div>
+
+                    <!-- عداد المشاركات المعتمدة -->
+                    <div class="glass-panel px-4 py-2.5 rounded-2xl border border-saudi-gold/40 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-saudi-green flex items-center justify-center text-saudi-gold">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <div>
+                            <span id="totalApprovedCounter" class="block text-xl font-black text-saudi-gold leading-none">0</span>
+                            <span class="text-[11px] text-saudi-sand">رسالة معتمدة</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تصفية جدار الولاء حسب المنطقة -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs font-bold text-saudi-gold">تصفية حسب المنطقة:</label>
+                        <select id="wallRegionFilter" onchange="renderLoyaltyWall()" class="px-3 py-1.5 rounded-xl bg-saudi-dark border border-saudi-gold/30 text-xs text-saudi-ivory focus:outline-none">
+                            <option value="all">جميع المناطق</option>
+                            <option value="riyadh">منطقة الرياض</option>
+                            <option value="makkah">منطقة مكة المكرمة</option>
+                            <option value="madinah">منطقة المدينة المنورة</option>
+                            <option value="eastern">المنطقة الشرقية</option>
+                            <option value="qassim">منطقة القصيم</option>
+                            <option value="asir">منطقة عسير</option>
+                            <option value="tabuk">منطقة تبوك</option>
+                            <option value="hail">منطقة حائل</option>
+                            <option value="northern">منطقة الحدود الشمالية</option>
+                            <option value="jazan">منطقة جازان</option>
+                            <option value="najran">منطقة نجران</option>
+                            <option value="bahah">منطقة الباحة</option>
+                            <option value="jawf">منطقة الجوف</option>
+                        </select>
+                    </div>
+
+                    <span id="wallFilterStatus" class="text-xs text-saudi-sand/70">عرض أحدث الرسائل المعتمدة</span>
+                </div>
+
+                <!-- شبكة بطاقات الرسائل المعتمدة -->
+                <div id="loyaltyWallGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- يتم تعبئتها ديناميكياً -->
+                </div>
+
+                <!-- زر عرض المزيد -->
+                <div class="text-center pt-4">
+                    <button id="loadMoreWallBtn" onclick="loadMoreWallMessages()" class="px-6 py-2.5 rounded-xl glass-panel border border-saudi-gold/40 text-saudi-gold text-sm font-bold hover:bg-saudi-gold hover:text-saudi-dark transition">
+                        تصفح المزيد من الرسائل
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. قسم إعداد وتنفيذ المبادرة (الاعتمادات الرسمية)
+    ====================================================================== -->
+    <footer class="mt-16 border-t border-saudi-gold/30 bg-saudi-charcoal/90 pt-14 pb-10 px-4">
+        <div class="max-w-5xl mx-auto text-center space-y-8">
+            <!-- بطاقة الاعتماد الرسمية -->
+            <div class="glass-card rounded-3xl p-8 sm:p-10 border border-saudi-gold/50 max-w-2xl mx-auto relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-l from-saudi-green via-saudi-gold to-saudi-green"></div>
+                
+                <span class="inline-block px-4 py-1 rounded-full bg-saudi-gold/15 text-saudi-gold text-xs font-bold mb-3">
+                    إعداد وتنفيذ المبادرة
+                </span>
+                
+                <h3 class="text-2xl sm:text-3xl font-black text-saudi-ivory mb-2">
+                    منار صالح الشمري
+                </h3>
+                
+                <p class="text-base sm:text-lg text-saudi-goldLight font-bold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-school text-saudi-gold"></i>
+                    <span>المدرسة: الابتدائية 203</span>
+                </p>
+
+                <div class="mt-6 pt-5 border-t border-saudi-gold/20 text-xs text-saudi-sand/80 leading-relaxed">
+                    مبادرة «يا مال العز» — مشروع رقمي وطني يهدف إلى ترسيخ الهوية السعودية والاعتزاز بتاريخ المملكة ومنجزاتها ورؤيتها المستقبلية.
+                </div>
+            </div>
+
+            <!-- روابط سريعة في التذييل -->
+            <div class="flex flex-wrap justify-center gap-6 text-xs text-saudi-sand/70">
+                <a href="#hero" class="hover:text-saudi-gold transition">الرئيسية</a>
+                <a href="#map-section" class="hover:text-saudi-gold transition">الخريطة التفاعلية</a>
+                <a href="#museum-section" class="hover:text-saudi-gold transition">المتحف الوطني</a>
+                <a href="#timeline-section" class="hover:text-saudi-gold transition">الرحلة الزمنية</a>
+                <button onclick="openAdminModal()" class="hover:text-saudi-gold transition">لوحة تحكم الإدارة</button>
+                <button onclick="openDeploymentModal()" class="hover:text-saudi-gold transition">دليل الاستضافة (GitHub & Firebase)</button>
+            </div>
+
+            <p class="text-xs text-saudi-sand/50">
+                جميع الحقوق محفوظة لمبادرة «يا مال العز» © 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         8. نافذة لوحة تحكم الإدارة الآمنة (Admin Dashboard Modal)
+    ====================================================================== -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-saudi-dark border border-saudi-gold/50 rounded-3xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <!-- رأس لوحة الإدارة -->
+            <div class="p-5 bg-saudi-emerald/80 border-b border-saudi-gold/30 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-shield-halved text-saudi-gold text-xl"></i>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-black text-white">لوحة تحكم الإدارة – مبادرة يا مال العز</h3>
+                        <span class="text-xs text-saudi-gold">إدارة ومراجعة مشاركات الزوار بأمان</span>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" class="w-9 h-9 rounded-full bg-saudi-dark/60 text-saudi-ivory hover:text-saudi-gold flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- شاشة تسجيل دخول المسؤول (تظهر قبل المصادقة) -->
+            <div id="adminLoginView" class="p-8 sm:p-12 max-w-md mx-auto w-full text-center space-y-5 my-auto">
+                <div class="w-16 h-16 rounded-2xl bg-saudi-gold/20 border border-saudi-gold mx-auto flex items-center justify-center text-saudi-gold text-2xl">
+                    <i class="fa-solid fa-user-lock"></i>
+                </div>
+                <h4 class="text-2xl font-black text-saudi-ivory">تسجيل دخول المشرف</h4>
+                <p class="text-xs text-saudi-sand/80 leading-relaxed">
+                    لأغراض الأمان، يتم ربط هذا النموذج بنظام <strong>Firebase Authentication</strong>. لا يتم تخزين أي كلمات مرور داخل الكود المصدري.
+                </p>
+
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4 text-right">
+                    <div>
+                        <label class="block text-xs font-bold text-saudi-sand mb-1">البريد الإلكتروني للمشرف</label>
+                        <input type="email" id="adminEmail" required placeholder="admin@yamalalizz.sa" class="w-full px-4 py-3 rounded-xl bg-saudi-charcoal border border-saudi-gold/30 text-white text-sm focus:border-saudi-gold focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-saudi-sand mb-1">كلمة المرور</label>
+                        <input type="password" id="adminPassword" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-saudi-charcoal border border-saudi-gold/30 text-white text-sm focus:border-saudi-gold focus:outline-none">
+                    </div>
+                    <div id="adminLoginError" class="hidden text-xs text-red-400 font-bold text-center"></div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-saudi-gold text-saudi-dark font-black text-sm hover:bg-saudi-goldLight transition">
+                        دخول آمن للوحة التحكم
+                    </button>
+                </form>
+
+                <!-- خيار المعاينة الفورية للمصمم/المعلمة داخل البيئة التجريبية -->
+                <div class="pt-4 border-t border-saudi-gold/20">
+                    <button onclick="enterDemoAdminSession()" class="text-xs text-saudi-goldLight hover:underline">
+                        تفعيل جلسة معاينة الإدارة (للاختبار الفوري في المتصفح)
+                    </button>
+                </div>
+            </div>
+
+            <!-- محتوى لوحة التحكم بعد تسجيل الدخول -->
+            <div id="adminDashboardView" class="hidden flex-1 flex flex-col overflow-hidden">
+                <!-- إحصائيات سريعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-saudi-charcoal/60 border-b border-saudi-gold/20">
+                    <div class="p-3 rounded-xl bg-saudi-dark border border-saudi-gold/20 text-center">
+                        <span id="statTotal" class="block text-2xl font-black text-white">0</span>
+                        <span class="text-xs text-saudi-sand">إجمالي الرسائل</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-saudi-dark border border-amber-500/40 text-center">
+                        <span id="statPending" class="block text-2xl font-black text-amber-400">0</span>
+                        <span class="text-xs text-amber-200">بانتظار المراجعة</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-saudi-dark border border-emerald-500/40 text-center">
+                        <span id="statApproved" class="block text-2xl font-black text-emerald-400">0</span>
+                        <span class="text-xs text-emerald-200">معتمدة ومنشورة</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-saudi-dark border border-red-500/40 text-center">
+                        <span id="statRejected" class="block text-2xl font-black text-red-400">0</span>
+                        <span class="text-xs text-red-200">مرفوضة</span>
+                    </div>
+                </div>
+
+                <!-- أدوات البحث والتصفية -->
+                <div class="p-4 flex flex-wrap items-center gap-3 border-b border-saudi-gold/20 bg-saudi-dark">
+                    <input type="text" id="adminSearchInput" oninput="renderAdminMessages()" placeholder="ابحث في نص الرسالة أو اسم المرسل..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-saudi-charcoal border border-saudi-gold/30 text-xs text-white focus:outline-none">
+                    
+                    <select id="adminStatusFilter" onchange="renderAdminMessages()" class="px-3 py-2 rounded-xl bg-saudi-charcoal border border-saudi-gold/30 text-xs text-white">
+                        <option value="all">جميع الحالات</option>
+                        <option value="pending" selected>المعلقة للمراجعة فقط</option>
+                        <option value="approved">المعتمدة</option>
+                        <option value="rejected">المرفوضة</option>
+                    </select>
+
+                    <select id="adminRegionFilter" onchange="renderAdminMessages()" class="px-3 py-2 rounded-xl bg-saudi-charcoal border border-saudi-gold/30 text-xs text-white">
+                        <option value="all">كل المناطق</option>
+                        <option value="riyadh">الرياض</option>
+                        <option value="makkah">مكة المكرمة</option>
+                        <option value="madinah">المدينة المنورة</option>
+                        <option value="eastern">الشرقية</option>
+                        <option value="qassim">القصيم</option>
+                        <option value="asir">عسير</option>
+                        <option value="tabuk">تبوك</option>
+                        <option value="hail">حائل</option>
+                        <option value="northern">الحدود الشمالية</option>
+                        <option value="jazan">جازان</option>
+                        <option value="najran">نجران</option>
+                        <option value="bahah">الباحة</option>
+                        <option value="jawf">الجوف</option>
+                    </select>
+
+                    <button onclick="adminLogout()" class="px-3 py-2 rounded-xl bg-red-900/50 border border-red-500/40 text-red-200 text-xs font-bold hover:bg-red-800 transition">
+                        تسجيل خروج
+                    </button>
+                </div>
+
+                <!-- قائمة الرسائل للإدارة -->
+                <div id="adminMessagesContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
+                    <!-- تُعرض هنا البطاقات الإدارية -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         9. نافذة الدليل الشامل للنشر وربط Firebase و GitHub Pages
+    ====================================================================== -->
+    <div id="deploymentModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-saudi-dark border border-saudi-gold/50 rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="p-5 bg-saudi-emerald border-b border-saudi-gold/30 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-saudi-gold text-xl"></i>
+                    <h3 class="text-lg sm:text-xl font-black text-white">دليل التشغيل والاستضافة وقواعد الأمان (GitHub & Firebase)</h3>
+                </div>
+                <button onclick="closeDeploymentModal()" class="w-9 h-9 rounded-full bg-saudi-dark/60 text-white hover:text-saudi-gold flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-6 text-sm text-saudi-sand leading-relaxed">
+                <!-- الخطوة 1: إعداد Firebase -->
+                <div class="glass-panel p-5 rounded-2xl space-y-2">
+                    <h4 class="text-lg font-black text-saudi-gold">أولاً: إنشاء مشروع Firebase وربط قاعدة البيانات</h4>
+                    <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm">
+                        <li>توجه إلى <span class="text-white font-bold">console.firebase.google.com</span> وأنشئ مشروعاً جديداً باسم <code>yamal-alizz</code>.</li>
+                        <li>من القائمة الجانبية، فعّل <span class="text-white font-bold">Authentication</span> واختر طريقة الدخول <span class="text-saudi-gold">Email/Password</span>، ثم أضف حساب المشرف (البريد وكلمة المرور).</li>
+                        <li>فعّل <span class="text-white font-bold">Firestore Database</span> واختر وضع الإنتاج (Production Mode).</li>
+                        <li>من إعدادات المشروع (Project Settings)، أضف تطبيق ويب (Web App) وانسخ كائن <code>firebaseConfig</code> وضعه في إعدادات الكود.</li>
+                    </ol>
+                </div>
+
+                <!-- الخطوة 2: قواعد الأمان Firestore Security Rules -->
+                <div class="glass-panel p-5 rounded-2xl space-y-2">
+                    <h4 class="text-lg font-black text-saudi-gold">ثانياً: قواعد الأمان الإلزامية (Firestore Security Rules)</h4>
+                    <p class="text-xs">انسخ هذه القواعد وضعها في تبويب <strong>Rules</strong> داخل Firestore لحماية البيانات ومنع العبث:</p>
+                    <pre dir="ltr" class="bg-black/80 text-emerald-400 p-4 rounded-xl text-xs overflow-x-auto border border-saudi-gold/20">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /pledges/{pledgeId} {
+      // السماح للجميع بقراءة الرسائل المعتمدة فقط، وللمشرف بقراءة الكل
+      allow read: if resource.data.status == 'approved' || request.auth != null;
+      
+      // السماح للزوار بإضافة رسالة جديدة بشرط أن تكون حالتها pending وطولها مناسب
+      allow create: if request.resource.data.status == 'pending'
+                    && request.resource.data.message is string
+                    && request.resource.data.message.size() >= 3
+                    && request.resource.data.message.size() <= 280;
+                    
+      // السماح بالتعديل (الاعتماد/الرفض) أو الحذف للمشرف المسجل فقط
+      allow update, delete: if request.auth != null;
+    }
+  }
+}</pre>
+                </div>
+
+                <!-- الخطوة 3: النشر على GitHub Pages -->
+                <div class="glass-panel p-5 rounded-2xl space-y-2">
+                    <h4 class="text-lg font-black text-saudi-gold">ثالثاً: رفع الموقع على GitHub Pages والحصول على رابط مستقل</h4>
+                    <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm">
+                        <li>أنشئ حساباً مجانياً على <span class="text-white font-bold">GitHub.com</span> وأنشئ مستودعاً جديداً (New Repository) باسم <code>yamal-alizz</code> واجعله عاماً (Public).</li>
+                        <li>ارفع ملفات الموقع (<code>index.html</code> وبقية الملفات إن قمت بتقسيمها) إلى المستودع عبر زر <strong>Add file -> Upload files</strong>.</li>
+                        <li>انتقل إلى تبويب <strong>Settings</strong> داخل المستودع، ثم اختر <strong>Pages</strong> من القائمة الجانبية.</li>
+                        <li>تحت قسم <strong>Branch</strong>، اختر <code>main</code> والمجلد <code>/ (root)</code> ثم اضغط <strong>Save</strong>.</li>
+                        <li>خلال دقيقة واحدة سيظهر لك الرابط المستقل للموقع بصيغة: <code>https://username.github.io/yamal-alizz/</code> جاهزاً للمشاركة.</li>
+                    </ol>
+                </div>
+
+                <!-- الخطوة 4: إضافة الصوت والصور -->
+                <div class="glass-panel p-5 rounded-2xl space-y-2">
+                    <h4 class="text-lg font-black text-saudi-gold">رابعاً: تخصيص الملفات الصوتية والصور مستقبلاً</h4>
+                    <p class="text-xs">
+                        يعمل الموقع حالياً بنظام صوتي توليدي مدمج عبر <code>Tone.js</code> يعمل بدون روابط خارجية. لإضافة نشيد وطني أو ملف MP3 مرخص تملكه، ضعه في مجلد <code>assets/audio/national.mp3</code> واربطه بعنصر <code>&lt;audio&gt;</code> المجهز في الكود.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- عنصر صوتي جاهز لإضافة ملف MP3 مرخص مستقبلاً -->
+    <audio id="customNationalAudio" loop preload="none">
+        <!-- ضع مسار ملفك الصوتي المرخص هنا مستقبلاً مثال: src="assets/audio/anthem.mp3" -->
+    </audio>
+
+    <!-- =====================================================================
+         البرمجة والتفاعلات المتكاملة (JavaScript + Firebase Ready Architecture)
+    ====================================================================== -->
+    <script type="module">
+        // استيراد وحدات Firebase الرسمية (جاهزة للربط الفوري بمشروعك)
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, updateDoc, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // 1. إعدادات اتصال Firebase (ضع بيانات مشروعك الحقيقية هنا عند النشر)
+        // =========================================================================
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY_HERE",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // التحقق مما إذا تم وضع مفاتيح Firebase حقيقية أم العمل في وضع المعاينة الذكي
+        const isFirebaseConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY_HERE";
+        let app, auth, db;
+
+        if (isFirebaseConfigured) {
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+            } catch (error) {
+                console.error("خطأ في تهيئة Firebase:", error);
+            }
+        }
+
+        // =========================================================================
+        // 2. قاعدة بيانات المناطق الإدارية الثلاث عشرة (معلومات موثوقة ودقيقة)
+        // =========================================================================
+        const regionsData = {
+            riyadh: {
+                name: "منطقة الرياض",
+                capital: "مدينة الرياض",
+                image: "https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=1000&q=80",
+                history: "تُعد قلب الجزيرة العربية ومنطلق الدولة السعودية؛ حيث انطلقت منها مسيرة التأسيس من الدرعية التاريخية عام 1727م، واستعادها الملك عبدالعزيز عام 1902م لتكون عاصمة المملكة العربية السعودية.",
+                geo: "وسط المملكة العربية السعودية (إقليم نجد)",
+                landmarks: "حي الطريف بالدرعية، قصر المصمك، مركز الملك عبدالله المالي، حافة العالم.",
+                fact: "تضم حي الطريف التاريخي في الدرعية المسجل في قائمة التراث العالمي لليونسكو، وهي أكبر مدن المملكة من حيث السكان."
+            },
+            makkah: {
+                name: "منطقة مكة المكرمة",
+                capital: "مكة المكرمة",
+                image: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1000&q=80",
+                history: "أقدس بقاع الأرض وقبلة المسلمين ومهبط الوحي، شهدت اهتماماً تاريخياً وعناية فائقة من ملوك المملكة في توسعة الحرمين الشريفين وخدمة ضيوف الرحمن.",
+                geo: "الجزء الغربي من المملكة وتطل على ساحل البحر الأحمر",
+                landmarks: "المسجد الحرام، جبل النور، جدة التاريخية (البلد)، الطائف ومرتفعات الهدا.",
+                fact: "تضم ميناء جدة الإسلامي الذي يُعد البوابة البحرية والجوية الرئيسية لاستقبال الحجاج والمعتمرين."
+            },
+            madinah: {
+                name: "منطقة المدينة المنورة",
+                capital: "المدينة المنورة",
+                image: "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1000&q=80",
+                history: "طيبة الطيبة ومهاجر النبي محمد ﷺ وعاصمة الإسلام الأولى، وتحتضن إرثاً حضارياً وإنسانياً عريقاً يمتد لآلاف السنين في العلا ومدائن صالح.",
+                geo: "الجزء الغربي من المملكة شمال منطقة مكة المكرمة",
+                landmarks: "المسجد النبوي الشريف، مسجد قباء، جبل أحد، الحِجر (مدائن صالح) في العلا.",
+                fact: "الحِجر في محافظة العلا هو أول موقع سعودي يُدرج ضمن قائمة التراث العالمي لليونسكو عام 2008م."
+            },
+            eastern: {
+                name: "المنطقة الشرقية",
+                capital: "مدينة الدمام",
+                image: "https://images.unsplash.com/photo-1605806616949-1e87b487fc2f?auto=format&fit=crop&w=1000&q=80",
+                history: "تمثل العمق الاقتصادي والصناعي للمملكة، وفيها اكتُشف النفط بكميات تجارية في بئر الدمام رقم 7 (بئر الخير) عام 1938م، كما تضم واحة الأحساء الضاربة في عمق التاريخ.",
+                geo: "شرق المملكة على ساحل الخليج العربي وتمتد إلى الربع الخالي",
+                landmarks: "مركز الملك عبدالعزيز الثقافي العالمي (إثراء)، واحة الأحساء، جسر الملك فهد، الجبيل الصناعية.",
+                fact: "تُعد أكبر مناطق المملكة مساحةً، وتضم واحة الأحساء أكبر واحة نخيل محاطة بالرمال في العالم."
+            },
+            qassim: {
+                name: "منطقة القصيم",
+                capital: "مدينة بريدة",
+                image: "https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=1000&q=80",
+                history: "اشتهرت تاريخياً بكونها محطة رئيسية للقوافل التجارية وطرق الحج القديمة مثل درب زبيدة، وتتميز بخصوبة أراضيها ووفرة مياهها الجوفية.",
+                geo: "وسط المملكة العربية السعودية شمال غرب الرياض",
+                landmarks: "برج مياه بريدة، سوق المسوكف بعنيزة، مهرجان بريدة للتمور، منتزه الغضا.",
+                fact: "تُلقب بسلة غذاء المملكة وتشتهر بإنتاج أجود أنواع التمور في العالم، ومن أشهرها تمر السكري."
+            },
+            asir: {
+                name: "منطقة عسير",
+                capital: "مدينة أبها",
+                image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
+                history: "تتميز بتاريخها العريق وتراثها المعماري الفريد كقرية رجال ألمع وفن القط العسيري، وانضمت إلى الحكم السعودي في عهد الملك عبدالعزيز لتصبح وجهة سياحية وثقافية بارزة.",
+                geo: "الجزء الجنوبي الغربي من المملكة على مرتفعات جبال السروات",
+                landmarks: "قرية رجال ألمع، جبل السودة، منتزه عسير الوطني، شارع الفن بأبها.",
+                fact: "تحتضن أعلى قمة جبلية في المملكة وهي قمة جبل السودة، ويُدرج فن القط العسيري ضمن التراث الثقافي غير المادي لليونسكو."
+            },
+            tabuk: {
+                name: "منطقة تبوك",
+                capital: "مدينة تبوك",
+                image: "https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=1000&q=80",
+                history: "بوابة الشمال التاريخية وممر الحضارات القديمة، شهدت غزوة تبوك في العهد النبوي، وتُعد اليوم منطلقاً لأكبر مشاريع المستقبل في رؤية 2030.",
+                geo: "أقصى الشمال الغربي للمملكة وتطل على البحر الأحمر وخليج العقبة",
+                landmarks: "مشروع نيوم، مشروع البحر الأحمر، قلعة تبوك، وادي الديسة، جبل اللوز.",
+                fact: "تتميز بتنوع مناخي فريد يجمع بين السواحل المرجانية الدافئة والجبال التي تكتسي بالثلوج شتاءً مثل جبل اللوز."
+            },
+            hail: {
+                name: "منطقة حائل",
+                capital: "مدينة حائل",
+                image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=80",
+                history: "موطن حاتم الطائي ورمز الكرم العربي الأصيل، وتزخر بالنقوش الصخرية القديمة في جبة والشويمس التي تعود لآلاف السنين.",
+                geo: "شمال وسط المملكة العربية السعودية بين جبلي أجا وسلمى",
+                landmarks: "قلعة عيرف، قصر القشلة، النقوش الصخرية في جبة والشويمس، جبال أجا وسلمى.",
+                fact: "تضم مواقع الفنون الصخرية في جبة والشويمس المسجلة في قائمة التراث العالمي لليونسكو."
+            },
+            northern: {
+                name: "منطقة الحدود الشمالية",
+                capital: "مدينة عرعر",
+                image: "https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=1000&q=80",
+                history: "ارتبطت نشأتها الحديثة بخط أنابيب التابلاين التاريخي في منتصف القرن العشرين، وتُعد بوابة المملكة الشمالية نحو بلاد الشام والعراق.",
+                geo: "أقصى شمال المملكة العربية السعودية",
+                landmarks: "مدينة وعد الشمال الصناعية، محمية حرة الحرة، قرية لينة التاريخية، درب زبيدة.",
+                fact: "تحتضن مدينة وعد الشمال للصناعات التعدينية، وتضم إحدى أكبر احتياطيات الفوسفات في العالم."
+            },
+            jazan: {
+                name: "منطقة جازان",
+                capital: "مدينة جازان",
+                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80",
+                history: "تتمتع بتاريخ بحري وزراعي عريق وعرفت قديماً بالمخلاف السليماني، وتتميز بتنوعها البيئي الفريد بين الجزر البحرية والسهول والجبال الخضراء.",
+                geo: "أقصى الجنوب الغربي للمملكة على ساحل البحر الأحمر",
+                landmarks: "جزر فرسان، جبال فيفاء، وادي لجب، القلعة الدوسرية.",
+                fact: "تشتهر بزراعة البن الخولاني السعودي الفاخر في مرتفعاتها الجبلية، وتضم محمية جزر فرسان البحرية."
+            },
+            najran: {
+                name: "منطقة نجران",
+                capital: "مدينة نجران",
+                image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80",
+                history: "واحة تاريخية عريقة عُرفت بموقعها الاستراتيجي على طرق التجارة القديمة (طريق البخور)، وتحتفظ بعمارتها الطينية التقليدية المميزة.",
+                geo: "الجزء الجنوبي من المملكة العربية السعودية",
+                landmarks: "منطقة الأخدود الأثرية، قصر الإمارة التاريخي، آبار حمى الثقافية، سد وادي نجران.",
+                fact: "تضم منطقة حمى الثقافية المسجلة في قائمة التراث العالمي لليونسكو والتي تحوي آلاف النقوش والرسوم الصخرية."
+            },
+            bahah: {
+                name: "منطقة الباحة",
+                capital: "مدينة الباحة",
+                image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80",
+                history: "تزخر بالقرى الأثرية والحصون الحجرية الشاهقة التي تعكس براعة الإنسان السعودي في التكيف مع الطبيعة الجبلية.",
+                geo: "جنوب غرب المملكة بين منطقتي مكة المكرمة وعسير",
+                landmarks: "قرية ذي عين التراثية، غابة رغدان، منتزه الأمير مشاري، جبل شدا الأعلى.",
+                fact: "تضم قرية ذي عين الرخامية البيضاء التي يزيد عمرها عن 400 عام وتجري من تحتها عين ماء عذبة."
+            },
+            jawf: {
+                name: "منطقة الجوف",
+                capital: "مدينة سكاكا",
+                image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80",
+                history: "واحة الشمال التاريخية وإحدى أقدم مناطق الاستيطان البشري في الجزيرة العربية، وتضم قلاعاً أثرية شامخة تعود لآلاف السنين.",
+                geo: "الجزء الشمالي من المملكة العربية السعودية",
+                landmarks: "قلعة زعبل، قلعة مارد، مسجد عمر بن الخطاب بدومة الجندل، أعمدة الرجاجيل.",
+                fact: "تُلقب بعاصمة الزيتون في المملكة وتضم ملايين أشجار الزيتون المنتجة لأجود أنواع زيت الزيتون."
+            }
+        };
+
+        // =========================================================================
+        // 3. بيانات قاعات المتحف الوطني السينمائي (5 قاعات مستقلة)
+        // =========================================================================
+        const museumHalls = [
+            {
+                number: 1,
+                subtitle: "القاعة الأولى من خمس قاعات",
+                title: "جذور المجد",
+                image: "https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=1200&q=80",
+                description: "من قلب الدرعية عام 1727م، انطلقت لبنة الدولة السعودية الأولى، وتتابعت أمجاد الدولة السعودية الثانية، حتى توج الملك عبدالعزيز هذه المسيرة بتوحيد المملكة العربية السعودية عام 1932م تحت راية العدل والتوحيد.",
+                highlights: [
+                    { icon: "fa-landmark", title: "يوم التأسيس 1727م", text: "بداية الدولة السعودية الأولى على يد الإمام محمد بن سعود في الدرعية." },
+                    { icon: "fa-flag", title: "توحيد المملكة 1932م", text: "ملحمة البناء والتوحيد بقيادة الملك عبدالعزيز آل سعود طيب الله ثراه." },
+                    { icon: "fa-crown", title: "الهوية والإرث", text: "قيم الأصالة والكرم والشجاعة المتوارثة عبر الأجيال." }
+                ]
+            },
+            {
+                number: 2,
+                subtitle: "القاعة الثانية من خمس قاعات",
+                title: "حماة الوطن",
+                image: "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=1200&q=80",
+                description: "تحية إجلال واعتزاز لرجال القوات المسلحة، ورجال الأمن البواسل، وأبطال الدفاع المدني الذين يبذلون الغالي والنفيس لحماية حدود الوطن وصون أمنه وخدمة ضيوف الرحمن والمجتمع.",
+                highlights: [
+                    { icon: "fa-shield", title: "القوات المسلحة", text: "درع الوطن الحصين في البر والبحر والجو لحماية السيادة والمقدسات." },
+                    { icon: "fa-user-shield", title: "رجال الأمن", text: "عيون ساهرة تحفظ الاستقرار وتنشر الطمأنينة في كل شبر من المملكة." },
+                    { icon: "fa-helmet-safety", title: "الدفاع المدني", text: "تضحية وإنسانية في إنقاذ الأرواح وحماية الممتلكات وخدمة المجتمع." }
+                ]
+            },
+            {
+                number: 3,
+                subtitle: "القاعة الثالثة من خمس قاعات",
+                title: "وطن الإنجازات",
+                image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
+                description: "نهضة تنموية شاملة جعلت المملكة في مصاف الدول الرائدة عالمياً في التعليم، والرعاية الصحية، والاقتصاد الرقمي، والبنية التحتية، والمشاريع الوطنية الكبرى.",
+                highlights: [
+                    { icon: "fa-graduation-cap", title: "التعليم والابتكار", text: "استثمار مستمر في الجامعات والبحث العلمي والمنافسة في الأولمبيادات العالمية." },
+                    { icon: "fa-heart-pulse", title: "الصحة وجودة الحياة", text: "منظومة صحية متطورة ومستشفيات ذكية تضع صحة الإنسان أولاً." },
+                    { icon: "fa-city", title: "البنية التحتية والسياحة", text: "شبكات نقل حديثة ووجهات سياحية عالمية تحتفي بالتراث والطبيعة." }
+                ]
+            },
+            {
+                number: 4,
+                subtitle: "القاعة الرابعة من خمس قاعات",
+                title: "الإنسان السعودي",
+                image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80",
+                description: "الإنسان السعودي هو الثروة الحقيقية للوطن ومحرك نهضته؛ بشباب طموح، وعقول مبدعة، وسواعد معطاءة تتسابق في العمل التطوعي وريادة الأعمال لرفع راية المملكة عالياً.",
+                highlights: [
+                    { icon: "fa-lightbulb", title: "الشباب والإبداع", text: "طاقات شابة تقود الابتكار والتقنية والعلوم في المحافل الدولية." },
+                    { icon: "fa-hand-holding-heart", title: "ثقافة التطوع", text: "تكاتف مجتمعي وعطاء إنساني يعكس قيم التراحم والتكافل." },
+                    { icon: "fa-award", title: "طموح يعانق السماء", text: "إصرار لا يعرف المستحيل لتحقيق التميز في كل ميدان." }
+                ]
+            },
+            {
+                number: 5,
+                subtitle: "القاعة الخامسة من خمس قاعات",
+                title: "آفاق العز",
+                image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+                description: "رؤية السعودية 2030 ترسم ملامح المستقبل المشرق؛ اقتصاد مزدهر، ومجتمع حيوي، ووطن طموح يقود التحول الرقمي والطاقة النظيفة والمشاريع المستقبلية الملهمة.",
+                highlights: [
+                    { icon: "fa-rocket", title: "رؤية السعودية 2030", text: "خارطة طريق تاريخية نحو الريادة العالمية والاستدامة." },
+                    { icon: "fa-microchip", title: "التحول الرقمي والذكاء الاصطناعي", text: "بناء مدن ذكية واقتصاد قائم على المعرفة والتقنيات المتقدمة." },
+                    { icon: "fa-leaf", title: "السعودية الخضراء", text: "ريادة بيئية ومشاريع كبرى لحماية الكوكب للأجيال القادمة." }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 4. بيانات الرحلة الزمنية التلقائية (3 مراحل)
+        // =========================================================================
+        const timelineStages = [
+            {
+                year: "1727م – 1932م",
+                title: "المرحلة الأولى: الماضي والتأسيس",
+                description: "من جذور الدرعية التاريخية عام 1727م، مروراً بتأسيس الدولة السعودية الأولى والثانية، وصولاً إلى توحيد المملكة العربية السعودية عام 1932م على يد الملك عبدالعزيز آل سعود؛ حيث ترسخت الوحدة والأمن وبُنيت أركان الدولة.",
+                quote: "«جذورٌ ضاربة في عمق التاريخ.. أسست لمجدٍ لا يزول»",
+                image: "https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+                year: "العصر الحديث",
+                title: "المرحلة الثانية: الحاضر والنهضة",
+                description: "تعيش المملكة العربية السعودية في حاضرها نهضة شاملة في التعليم والصحة والاقتصاد والبنية التحتية، مع دور ريادي عالمي ومكانة إسلامية وعربية مرموقة تخدم الحرمين الشريفين وتدعم الاستقرار والتنمية.",
+                quote: "«حاضرٌ يزهو بالإنجازات.. ووطنٌ يصنع الفارق»",
+                image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+                year: "رؤية 2030 وما بعدها",
+                title: "المرحلة الثالثة: المستقبل وآفاق العز",
+                description: "تنطلق المملكة نحو المستقبل بثقة وطموح عبر رؤية السعودية 2030؛ مشاريع نوعية كنيوم والقدية والبحر الأحمر، وريادة في الذكاء الاصطناعي والطاقة النظيفة واستكشاف الفضاء بأيدي أبنائها وبناتها.",
+                quote: "«طموحنا عنان السماء.. ومستقبلنا نصنعه اليوم»",
+                image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80"
+            }
+        ];
+
+        // =========================================================================
+        // 5. إدارة بيانات المشاركات (قاعدة بيانات مشتركة عبر Firebase أو مخزن الجلسة)
+        // =========================================================================
+        // رسائل ترحيبية أولية معتمدة لعرض شكل جدار الولاء عند التشغيل الأول
+        let allPledges = [
+            {
+                id: "init-1",
+                name: "منار صالح الشمري",
+                region: "riyadh",
+                category: "رسالة حب واعتزاز",
+                message: "دمتَ يا وطني شامخاً بالعز والمجد، ومن جذور التاريخ إلى قمم المستقبل تبقى المملكة العربية السعودية مصدر فخرنا واعتزازنا الدائم.",
+                status: "approved",
+                createdAt: "2026-12-10"
+            },
+            {
+                id: "init-2",
+                name: "طالبات الابتدائية 203",
+                region: "riyadh",
+                category: "أمنية للوطن",
+                message: "نسأل الله أن يحفظ بلادنا وقيادتنا الرشيدة، وأن يوفقنا لرد الجميل لهذا الوطن المعطاء بالعلم والاجتهاد والعمل المخلص.",
+                status: "approved",
+                createdAt: "2026-12-11"
+            },
+            {
+                id: "init-3",
+                name: "عبدالله العتيبي",
+                region: "makkah",
+                category: "رسالة شكر وامتنان",
+                message: "كل الشكر والتقدير لحماة الوطن ورجال الأمن الذين يسهرون على راحتنا وأمننا في كل بقعة من أرض المملكة.",
+                status: "approved",
+                createdAt: "2026-12-11"
+            },
+            {
+                id: "init-4",
+                name: "نورة القحطاني",
+                region: "asir",
+                category: "كلمة تعبّر عن الهوية الوطنية",
+                message: "من قمم السودة في عسير إلى سواحل الخليج والبحر الأحمر، يجمعنا حب وطن واحد وراية خفاقة بالتوحيد.",
+                status: "approved",
+                createdAt: "2026-12-12"
+            }
+        ];
+
+        // جلب الرسائل من Firebase Firestore إذا تم ربطه
+        async function syncPledgesFromFirestore() {
+            if (!isFirebaseConfigured || !db) return;
+            try {
+                const querySnapshot = await getDocs(collection(db, "pledges"));
+                const fetched = [];
+                querySnapshot.forEach((docSnap) => {
+                    fetched.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                if (fetched.length > 0) {
+                    allPledges = fetched;
+                    renderLoyaltyWall();
+                    selectRegion(currentSelectedRegion);
+                    if (isAdminAuthenticated) renderAdminMessages();
+                }
+            } catch (err) {
+                console.error("تعذر جلب البيانات من Firestore:", err);
+            }
+        }
+
+        // فلتر الكلمات المسيئة لحماية المنصة
+        const bannedWords = ["شتم", "سب", "إساءة", "كراهية", "عنف", "تخريب"];
+        function containsInappropriateContent(text) {
+            const normalized = text.toLowerCase();
+            return bannedWords.some(word => normalized.includes(word));
+        }
+
+        // =========================================================================
+        // 6. منطق الخريطة التفاعلية للمناطق الـ 13
+        // =========================================================================
+        let currentSelectedRegion = "riyadh";
+
+        function initMapPills() {
+            const container = document.getElementById("regionPillsContainer");
+            container.innerHTML = "";
+            Object.keys(regionsData).forEach(key => {
+                const btn = document.createElement("button");
+                btn.id = `pill-${key}`;
+                btn.textContent = regionsData[key].name.replace("منطقة ", "").replace("المنطقة ", "");
+                btn.className = `px-2.5 py-1 rounded-lg text-xs font-bold transition border ${key === 'riyadh' ? 'bg-saudi-gold text-saudi-dark border-saudi-gold' : 'bg-saudi-dark/70 text-saudi-sand border-saudi-gold/25 hover:border-saudi-gold'}`;
+                btn.onclick = () => selectRegion(key);
+                container.appendChild(btn);
+            });
+        }
+
+        window.hoverRegion = function(regionName) {
+            document.getElementById("hoveredRegionBadge").textContent = regionName;
+        };
+
+        window.selectRegion = function(regionKey) {
+            playClickSound();
+            currentSelectedRegion = regionKey;
+            const data = regionsData[regionKey];
+            if (!data) return;
+
+            // تحديث حالة التحديد على الخريطة
+            document.querySelectorAll(".region-path").forEach(p => p.classList.remove("active"));
+            const activePath = document.getElementById(`path-${regionKey}`);
+            if (activePath) activePath.classList.add("active");
+
+            // تحديث الأزرار السريعة
+            Object.keys(regionsData).forEach(k => {
+                const pill = document.getElementById(`pill-${k}`);
+                if (pill) {
+                    if (k === regionKey) {
+                        pill.className = "px-2.5 py-1 rounded-lg text-xs font-bold transition border bg-saudi-gold text-saudi-dark border-saudi-gold shadow";
+                    } else {
+                        pill.className = "px-2.5 py-1 rounded-lg text-xs font-bold transition border bg-saudi-dark/70 text-saudi-sand border-saudi-gold/25 hover:border-saudi-gold";
+                    }
+                }
+            });
+
+            // تحديث بطاقة التفاصيل
+            document.getElementById("hoveredRegionBadge").textContent = data.name;
+            document.getElementById("regionTitle").textContent = data.name;
+            document.getElementById("regionCapitalBadge").textContent = `المقر الإداري: ${data.capital}`;
+            document.getElementById("regionImage").src = data.image;
+            document.getElementById("regionHistory").textContent = data.history;
+            document.getElementById("regionGeo").textContent = data.geo;
+            document.getElementById("regionLandmarks").textContent = data.landmarks;
+            document.getElementById("regionFact").textContent = data.fact;
+
+            // عرض الرسائل المعتمدة المرتبطة بهذه المنطقة
+            const regionMsgs = allPledges.filter(p => p.status === "approved" && p.region === regionKey);
+            document.getElementById("regionMsgCount").textContent = `${regionMsgs.length} مشاركة وطنية`;
+
+            const listEl = document.getElementById("regionMessagesList");
+            if (regionMsgs.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-saudi-sand/60 italic py-2">لا توجد رسائل مخصصة لهذه المنطقة بعد. كن أول من يكتب لها!</p>`;
+            } else {
+                listEl.innerHTML = regionMsgs.map(m => `
+                    <div class="p-2.5 rounded-xl bg-saudi-dark/70 border border-saudi-gold/20 text-xs">
+                        <div class="flex justify-between text-saudi-gold font-bold mb-1">
+                            <span>${escapeHtml(m.name || "محب للوطن")}</span>
+                            <span class="text-[10px] opacity-80">${escapeHtml(m.category)}</span>
+                        </div>
+                        <p class="text-saudi-ivory/90 leading-relaxed">${escapeHtml(m.message)}</p>
+                    </div>
+                `).join("");
+            }
+        };
+
+        window.preselectRegionInForm = function() {
+            document.getElementById("senderRegion").value = currentSelectedRegion;
+        };
+
+        // =========================================================================
+        // 7. منطق المتحف الوطني السينمائي (5 قاعات)
+        // =========================================================================
+        let currentHallIndex = 0;
+
+        window.enterMuseumHall = function(index) {
+            playTransitionSound();
+            currentHallIndex = index;
+            const hall = museumHalls[index];
+
+            // تحديث التبويبات العلوية
+            for (let i = 0; i < museumHalls.length; i++) {
+                const tab = document.getElementById(`hall-tab-${i}`);
+                const dot = document.getElementById(`hallDot-${i}`);
+                if (i === index) {
+                    tab.className = "hall-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all border border-saudi-gold bg-saudi-gold text-saudi-dark shadow-lg scale-105";
+                    dot.className = "w-4 h-3 rounded-full bg-saudi-gold transition-all";
+                } else {
+                    tab.className = "hall-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all border border-saudi-gold/30 glass-panel text-saudi-ivory hover:border-saudi-gold";
+                    dot.className = "w-2.5 h-2.5 rounded-full bg-white/30 transition-all";
+                }
+            }
+
+            // إعادة تشغيل حركة الدخول السينمائية
+            const contentBox = document.getElementById("hallContentBox");
+            contentBox.classList.remove("hall-transition");
+            void contentBox.offsetWidth; // إجبار المتصفح على إعادة الحساب
+            contentBox.classList.add("hall-transition");
+
+            // تحديث بيانات القاعة
+            document.getElementById("hallBgImage").src = hall.image;
+            document.getElementById("hallNumberBadge").textContent = hall.number;
+            document.getElementById("hallSubtitle").textContent = hall.subtitle;
+            document.getElementById("hallTitle").textContent = hall.title;
+            document.getElementById("hallDescription").textContent = hall.description;
+
+            const grid = document.getElementById("hallHighlightsGrid");
+            grid.innerHTML = hall.highlights.map(item => `
+                <div class="glass-panel p-4 rounded-2xl border border-saudi-gold/30 hover:border-saudi-gold transition">
+                    <div class="w-10 h-10 rounded-xl bg-saudi-gold/20 text-saudi-gold flex items-center justify-center mb-3 text-lg">
+                        <i class="fa-solid ${item.icon}"></i>
+                    </div>
+                    <h4 class="font-black text-white text-base mb-1">${item.title}</h4>
+                    <p class="text-xs text-saudi-sand/90 leading-relaxed">${item.text}</p>
+                </div>
+            `).join("");
+
+            // إغلاق نافذة الدليل إن كانت مفتوحة
+            document.getElementById("hallsOverviewOverlay").classList.add("hidden");
+        };
+
+        window.nextMuseumHall = function() {
+            const next = (currentHallIndex + 1) % museumHalls.length;
+            enterMuseumHall(next);
+        };
+
+        window.prevMuseumHall = function() {
+            const prev = (currentHallIndex - 1 + museumHalls.length) % museumHalls.length;
+            enterMuseumHall(prev);
+        };
+
+        window.toggleHallsOverview = function() {
+            playClickSound();
+            const overlay = document.getElementById("hallsOverviewOverlay");
+            overlay.classList.toggle("hidden");
+
+            const container = document.getElementById("hallsOverviewCards");
+            container.innerHTML = museumHalls.map((h, idx) => `
+                <div onclick="enterMuseumHall(${idx})" class="cursor-pointer glass-card p-4 rounded-2xl border ${idx === currentHallIndex ? 'border-saudi-gold' : 'border-saudi-gold/20'} flex items-start gap-3">
+                    <span class="w-8 h-8 rounded-full bg-saudi-gold text-saudi-dark font-black flex items-center justify-center shrink-0">${h.number}</span>
+                    <div>
+                        <h5 class="font-black text-white text-base">${h.title}</h5>
+                        <p class="text-xs text-saudi-sand/80 line-clamp-2 mt-1">${h.description}</p>
+                    </div>
+                </div>
+            `).join("");
+        };
+
+        // =========================================================================
+        // 8. منطق الرحلة الزمنية التلقائية (Past -> Present -> Future)
+        // =========================================================================
+        let currentEraIndex = 0;
+        let timelineInterval = null;
+        let isTimelinePaused = false;
+        let timelineProgress = 0;
+        const STAGE_DURATION_MS = 9000; // 9 ثوانٍ لكل مرحلة لمنح الزائر وقتاً كافياً للقراءة
+
+        function renderTimelineStage(index) {
+            currentEraIndex = index;
+            const stage = timelineStages[index];
+
+            // تحديث المؤشرات العلوية
+            for (let i = 0; i < timelineStages.length; i++) {
+                const stepEl = document.getElementById(`era-step-${i}`);
+                if (i === index) {
+                    stepEl.className = "p-4 text-center border-b-4 border-saudi-gold bg-saudi-gold/10 transition-all";
+                } else {
+                    stepEl.className = "p-4 text-center border-b-4 border-transparent opacity-50 transition-all";
+                }
+            }
+
+            document.getElementById("eraBgImg").src = stage.image;
+            document.getElementById("eraYearBadge").textContent = stage.year;
+            document.getElementById("eraTitle").textContent = stage.title;
+            document.getElementById("eraDescription").textContent = stage.description;
+            document.getElementById("eraQuote").textContent = stage.quote;
+        }
+
+        window.startTimeline = function() {
+            playTransitionSound();
+            document.getElementById("timelineStartBtn").classList.add("hidden");
+            document.getElementById("timelinePauseBtn").classList.remove("hidden");
+            isTimelinePaused = false;
+            updatePauseButtonUI();
+
+            if (timelineInterval) clearInterval(timelineInterval);
+            timelineInterval = setInterval(() => {
+                if (!isTimelinePaused) {
+                    timelineProgress += 100;
+                    const pct = Math.min((timelineProgress / STAGE_DURATION_MS) * 100, 100);
+                    document.getElementById("timelineProgressBar").style.width = `${pct}%`;
+
+                    if (timelineProgress >= STAGE_DURATION_MS) {
+                        timelineProgress = 0;
+                        const nextIdx = (currentEraIndex + 1) % timelineStages.length;
+                        renderTimelineStage(nextIdx);
+                        playTransitionSound();
+                    }
+                }
+            }, 100);
+        };
+
+        window.togglePauseTimeline = function() {
+            playClickSound();
+            isTimelinePaused = !isTimelinePaused;
+            updatePauseButtonUI();
+        };
+
+        function updatePauseButtonUI() {
+            const icon = document.getElementById("pauseIcon");
+            const text = document.getElementById("pauseText");
+            if (isTimelinePaused) {
+                icon.className = "fa-solid fa-play";
+                text.textContent = "استئناف الرحلة";
+            } else {
+                icon.className = "fa-solid fa-pause";
+                text.textContent = "إيقاف مؤقت";
+            }
+        }
+
+        window.skipTimelineStage = function() {
+            playTransitionSound();
+            timelineProgress = 0;
+            document.getElementById("timelineProgressBar").style.width = "0%";
+            const nextIdx = (currentEraIndex + 1) % timelineStages.length;
+            renderTimelineStage(nextIdx);
+        };
+
+        window.restartTimeline = function() {
+            timelineProgress = 0;
+            document.getElementById("timelineProgressBar").style.width = "0%";
+            renderTimelineStage(0);
+            startTimeline();
+        };
+
+        // =========================================================================
+        // 9. منطق المشاركة الوطنية (اكتب للوطن) وجدار الولاء
+        // =========================================================================
+        let visibleWallCount = 4;
+
+        window.updateCharCount = function(textarea) {
+            document.getElementById("charCounter").textContent = `${textarea.value.length} / 280`;
+        };
+
+        window.handlePledgeSubmit = async function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById("senderName").value.trim();
+            const regionInput = document.getElementById("senderRegion").value;
+            const categoryInput = document.getElementById("messageCategory").value;
+            const messageInput = document.getElementById("messageText").value.trim();
+            const feedbackEl = document.getElementById("formFeedback");
+            const submitBtn = document.getElementById("submitPledgeBtn");
+
+            // التحقق من المدخلات
+            if (messageInput.length < 3) {
+                showFormFeedback("يرجى كتابة رسالة واضحة لا تقل عن 3 أحرف.", "error");
+                return;
+            }
+
+            if (containsInappropriateContent(messageInput) || containsInappropriateContent(nameInput)) {
+                showFormFeedback("عذراً، تحتوي الرسالة على ألفاظ غير مناسبة. يرجى صياغة رسالة تليق بالوطن.", "error");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري إرسال رسالتك...</span>`;
+
+            const newPledge = {
+                name: nameInput || "محب للوطن",
+                region: regionInput,
+                category: categoryInput,
+                message: messageInput,
+                status: "pending", // لا تظهر للعامة قبل اعتماد الإدارة
+                createdAt: new Date().toISOString().split("T")[0]
+            };
+
+            try {
+                if (isFirebaseConfigured && db) {
+                    const docRef = await addDoc(collection(db, "pledges"), {
+                        ...newPledge,
+                        timestamp: serverTimestamp()
+                    });
+                    newPledge.id = docRef.id;
+                } else {
+                    newPledge.id = "msg-" + Date.now();
+                }
+
+                allPledges.unshift(newPledge);
+                playSuccessSound();
+
+                // إعادة تعيين النموذج وإظهار رسالة الشكر
+                document.getElementById("pledgeForm").reset();
+                document.getElementById("charCounter").textContent = "0 / 280";
+                showFormFeedback("شكراً لمشاعرك الوطنية الصادقة! تم استلام رسالتك بنجاح وستظهر على جدار الولاء فور اعتمادها من الإدارة.", "success");
+
+                if (isAdminAuthenticated) renderAdminMessages();
+            } catch (error) {
+                console.error("خطأ أثناء حفظ المشاركة:", error);
+                showFormFeedback("حدث خطأ في الاتصال أثناء حفظ الرسالة. يرجى المحاولة مرة أخرى.", "error");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>أرسل رسالتك للوطن</span>`;
+            }
+        };
+
+        function showFormFeedback(msg, type) {
+            const el = document.getElementById("formFeedback");
+            el.classList.remove("hidden", "bg-emerald-900/60", "text-emerald-200", "border-emerald-500", "bg-red-900/60", "text-red-200", "border-red-500");
+            if (type === "success") {
+                el.classList.add("bg-emerald-900/60", "text-emerald-200", "border", "border-emerald-500");
+            } else {
+                el.classList.add("bg-red-900/60", "text-red-200", "border", "border-red-500");
+            }
+            el.textContent = msg;
+        }
+
+        window.renderLoyaltyWall = function() {
+            const filterVal = document.getElementById("wallRegionFilter").value;
+            const approvedAll = allPledges.filter(p => p.status === "approved");
+            
+            // تحديث العداد الإجمالي للرسائل المعتمدة
+            document.getElementById("totalApprovedCounter").textContent = approvedAll.length;
+
+            const filtered = filterVal === "all" 
+                ? approvedAll 
+                : approvedAll.filter(p => p.region === filterVal);
+
+            const grid = document.getElementById("loyaltyWallGrid");
+            const loadMoreBtn = document.getElementById("loadMoreWallBtn");
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-panel p-8 rounded-2xl text-center text-saudi-sand/70 text-sm">
+                        لا توجد رسائل معتمدة في هذا التصنيف حالياً. بادر بكتابة أول رسالة!
+                    </div>
+                `;
+                loadMoreBtn.classList.add("hidden");
+                return;
+            }
+
+            const toDisplay = filtered.slice(0, visibleWallCount);
+            grid.innerHTML = toDisplay.map(item => {
+                const regionLabel = item.region && regionsData[item.region] 
+                    ? regionsData[item.region].name 
+                    : "المملكة العربية السعودية";
+
+                return `
+                    <div class="glass-card rounded-2xl p-5 border border-saudi-gold/30 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-full bg-saudi-gold/15 text-saudi-gold text-[11px] font-bold">
+                                    ${escapeHtml(item.category)}
+                                </span>
+                                <span class="text-[11px] text-saudi-sand/70 flex items-center gap-1">
+                                    <i class="fa-solid fa-location-dot text-saudi-gold"></i>
+                                    ${escapeHtml(regionLabel)}
+                                </span>
+                            </div>
+                            <p class="text-sm sm:text-base text-saudi-ivory leading-relaxed font-medium">
+                                «${escapeHtml(item.message)}»
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-saudi-gold/15 flex items-center justify-between text-xs">
+                            <span class="font-bold text-saudi-goldLight flex items-center gap-1.5">
+                                <i class="fa-solid fa-user-check text-saudi-gold"></i>
+                                ${escapeHtml(item.name || "محب للوطن")}
+                            </span>
+                            <span class="text-[11px] text-saudi-sand/50">${escapeHtml(item.createdAt || "")}</span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            if (filtered.length > visibleWallCount) {
+                loadMoreBtn.classList.remove("hidden");
+            } else {
+                loadMoreBtn.classList.add("hidden");
+            }
+        };
+
+        window.loadMoreWallMessages = function() {
+            playClickSound();
+            visibleWallCount += 4;
+            renderLoyaltyWall();
+        };
+
+        // =========================================================================
+        // 10. لوحة تحكم الإدارة الآمنة (Admin Dashboard & Moderation)
+        // =========================================================================
+        let isAdminAuthenticated = false;
+
+        window.openAdminModal = function() {
+            playClickSound();
+            document.getElementById("adminModal").classList.remove("hidden");
+            if (isAdminAuthenticated) {
+                showAdminDashboard();
+            } else {
+                document.getElementById("adminLoginView").classList.remove("hidden");
+                document.getElementById("adminDashboardView").classList.add("hidden");
+            }
+        };
+
+        window.closeAdminModal = function() {
+            document.getElementById("adminModal").classList.add("hidden");
+        };
+
+        window.handleAdminLogin = async function(e) {
+            e.preventDefault();
+            const email = document.getElementById("adminEmail").value.trim();
+            const pass = document.getElementById("adminPassword").value;
+            const errEl = document.getElementById("adminLoginError");
+
+            if (!isFirebaseConfigured || !auth) {
+                errEl.classList.remove("hidden");
+                errEl.textContent = "لم يتم ربط مفاتيح Firebase بعد. يمكنك استخدام زر (تفعيل جلسة معاينة الإدارة) أدناه للاختبار الفوري، أو إكمال إعداد Firebase من دليل النشر.";
+                return;
+            }
+
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+                isAdminAuthenticated = true;
+                errEl.classList.add("hidden");
+                showAdminDashboard();
+            } catch (error) {
+                errEl.classList.remove("hidden");
+                errEl.textContent = "بيانات الدخول غير صحيحة أو الحساب غير مصرح له.";
+            }
+        };
+
+        window.enterDemoAdminSession = function() {
+            isAdminAuthenticated = true;
+            showAdminDashboard();
+        };
+
+        window.adminLogout = async function() {
+            if (isFirebaseConfigured && auth) {
+                await signOut(auth);
+            }
+            isAdminAuthenticated = false;
+            document.getElementById("adminLoginView").classList.remove("hidden");
+            document.getElementById("adminDashboardView").classList.add("hidden");
+        };
+
+        function showAdminDashboard() {
+            document.getElementById("adminLoginView").classList.add("hidden");
+            document.getElementById("adminDashboardView").classList.remove("hidden");
+            renderAdminMessages();
+        }
+
+        window.renderAdminMessages = function() {
+            // تحديث الإحصائيات
+            const total = allPledges.length;
+            const pending = allPledges.filter(p => p.status === "pending").length;
+            const approved = allPledges.filter(p => p.status === "approved").length;
+            const rejected = allPledges.filter(p => p.status === "rejected").length;
+
+            document.getElementById("statTotal").textContent = total;
+            document.getElementById("statPending").textContent = pending;
+            document.getElementById("statApproved").textContent = approved;
+            document.getElementById("statRejected").textContent = rejected;
+
+            // التصفية والبحث
+            const searchQ = document.getElementById("adminSearchInput").value.trim().toLowerCase();
+            const statusF = document.getElementById("adminStatusFilter").value;
+            const regionF = document.getElementById("adminRegionFilter").value;
+
+            const filtered = allPledges.filter(p => {
+                const matchStatus = statusF === "all" || p.status === statusF;
+                const matchRegion = regionF === "all" || p.region === regionF;
+                const matchSearch = !searchQ || 
+                    p.message.toLowerCase().includes(searchQ) || 
+                    (p.name && p.name.toLowerCase().includes(searchQ));
+                return matchStatus && matchRegion && matchSearch;
+            });
+
+            const container = document.getElementById("adminMessagesContainer");
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-saudi-sand/60 text-sm">لا توجد رسائل مطابقة لمعايير التصفية الحالية.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(p => {
+                const regionName = p.region && regionsData[p.region] ? regionsData[p.region].name : "عام";
+                const statusBadge = p.status === "approved" 
+                    ? `<span class="px-2 py-0.5 rounded bg-emerald-900/80 text-emerald-300 text-[11px] font-bold">معتمدة</span>`
+                    : p.status === "rejected"
+                    ? `<span class="px-2 py-0.5 rounded bg-red-900/80 text-red-300 text-[11px] font-bold">مرفوضة</span>`
+                    : `<span class="px-2 py-0.5 rounded bg-amber-900/80 text-amber-300 text-[11px] font-bold">قيد المراجعة</span>`;
+
+                return `
+                    <div class="p-4 rounded-2xl bg-saudi-charcoal border border-saudi-gold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                ${statusBadge}
+                                <span class="font-bold text-white text-sm">${escapeHtml(p.name || "محب للوطن")}</span>
+                                <span class="text-xs text-saudi-gold">• ${escapeHtml(regionName)}</span>
+                                <span class="text-xs text-saudi-sand/60">• ${escapeHtml(p.category)}</span>
+                            </div>
+                            <p class="text-sm text-saudi-ivory/95">${escapeHtml(p.message)}</p>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${p.status !== "approved" ? `
+                                <button onclick="moderatePledge('${p.id}', 'approved')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1">
+                                    <i class="fa-solid fa-check"></i> اعتماد
+                                </button>
+                            ` : ""}
+                            ${p.status !== "rejected" ? `
+                                <button onclick="moderatePledge('${p.id}', 'rejected')" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition flex items-center gap-1">
+                                    <i class="fa-solid fa-ban"></i> رفض
+                                </button>
+                            ` : ""}
+                            <button onclick="deletePledge('${p.id}')" class="px-3 py-1.5 rounded-xl bg-red-700 hover:bg-red-600 text-white text-xs font-bold transition flex items-center gap-1">
+                                <i class="fa-solid fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        };
+
+        window.moderatePledge = async function(id, newStatus) {
+            const idx = allPledges.findIndex(p => p.id === id);
+            if (idx === -1) return;
+
+            try {
+                if (isFirebaseConfigured && db && !id.startsWith("init-") && !id.startsWith("msg-")) {
+                    await updateDoc(doc(db, "pledges", id), { status: newStatus });
+                }
+                allPledges[idx].status = newStatus;
+                playSuccessSound();
+                renderAdminMessages();
+                renderLoyaltyWall();
+                selectRegion(currentSelectedRegion);
+            } catch (err) {
+                console.error("خطأ في تحديث حالة الرسالة:", err);
+            }
+        };
+
+        window.deletePledge = async function(id) {
+            try {
+                if (isFirebaseConfigured && db && !id.startsWith("init-") && !id.startsWith("msg-")) {
+                    await deleteDoc(doc(db, "pledges", id));
+                }
+                allPledges = allPledges.filter(p => p.id !== id);
+                playClickSound();
+                renderAdminMessages();
+                renderLoyaltyWall();
+                selectRegion(currentSelectedRegion);
+            } catch (err) {
+                console.error("خطأ في حذف الرسالة:", err);
+            }
+        };
+
+        // =========================================================================
+        // 11. النظام الصوتي السينمائي المدمج (Tone.js - يعمل بدون روابط خارجية)
+        // =========================================================================
+        let isAudioEnabled = false;
+        let ambientSynth = null;
+        let ambientLoop = null;
+        let masterVolume = 0.5;
+
+        window.toggleAudio = async function() {
+            const icon = document.getElementById("audioIcon");
+            const customAudio = document.getElementById("customNationalAudio");
+
+            if (!isAudioEnabled) {
+                await Tone.start();
+                isAudioEnabled = true;
+                icon.className = "fa-solid fa-volume-high text-base animate-pulse";
+
+                // إذا أضافت المعلمة ملف صوتي مرخص في وسم <audio> يتم تشغيله، وإلا يعمل اللحن التراثي التوليدي
+                if (customAudio && customAudio.getAttribute("src")) {
+                    customAudio.volume = masterVolume;
+                    customAudio.play().catch(() => {});
+                } else {
+                    startAmbientNationalMusic();
+                }
+            } else {
+                isAudioEnabled = false;
+                icon.className = "fa-solid fa-volume-xmark text-base";
+                if (customAudio) customAudio.pause();
+                stopAmbientNationalMusic();
+            }
+        };
+
+        window.updateVolume = function(val) {
+            masterVolume = parseFloat(val);
+            const customAudio = document.getElementById("customNationalAudio");
+            if (customAudio) customAudio.volume = masterVolume;
+            if (ambientSynth) {
+                ambientSynth.volume.value = Tone.gainToDb(masterVolume * 0.25);
+            }
+        };
+
+        function startAmbientNationalMusic() {
+            if (ambientSynth) return;
+            ambientSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: "sine" },
+                envelope: { attack: 1.5, decay: 1.2, sustain: 0.6, release: 2.5 }
+            }).toDestination();
+            ambientSynth.volume.value = Tone.gainToDb(masterVolume * 0.25);
+
+            // نغمات مقام الحجاز/العجم الهادئة ذات الطابع الوطني الفخم
+            const chords = [
+                ["D3", "A3", "F#4"],
+                ["G3", "B3", "D4"],
+                ["A3", "C#4", "E4"],
+                ["D3", "F#3", "A3"]
+            ];
+            let step = 0;
+            ambientLoop = new Tone.Loop((time) => {
+                ambientSynth.triggerAttackRelease(chords[step % chords.length], "2m", time);
+                step++;
+            }, "2m").start(0);
+            Tone.Transport.start();
+        }
+
+        function stopAmbientNationalMusic() {
+            if (ambientLoop) {
+                ambientLoop.stop();
+                ambientLoop.dispose();
+                ambientLoop = null;
+            }
+            if (ambientSynth) {
+                ambientSynth.dispose();
+                ambientSynth = null;
+            }
+            Tone.Transport.stop();
+        }
+
+        window.playClickSound = function() {
+            if (!isAudioEnabled) return;
+            const clickSynth = new Tone.MembraneSynth().toDestination();
+            clickSynth.volume.value = -18;
+            clickSynth.triggerAttackRelease("C4", "32n");
+        };
+
+        window.playTransitionSound = function() {
+            if (!isAudioEnabled) return;
+            const chime = new Tone.Synth({
+                oscillator: { type: "triangle" },
+                envelope: { attack: 0.05, decay: 0.4, sustain: 0.1, release: 0.8 }
+            }).toDestination();
+            chime.volume.value = -14;
+            chime.triggerAttackRelease("A4", "8n");
+        };
+
+        window.playSuccessSound = function() {
+            if (!isAudioEnabled) return;
+            const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+            synth.volume.value = -12;
+            synth.triggerAttackRelease(["D4", "F#4", "A4", "D5"], "4n");
+        };
+
+        window.startJourneyExperience = function() {
+            if (!isAudioEnabled) {
+                toggleAudio();
+            } else {
+                playTransitionSound();
+            }
+        };
+
+        // =========================================================================
+        // 12. أدوات مساعدة والتشغيل الأولي
+        // =========================================================================
+        window.toggleMobileMenu = function() {
+            document.getElementById("mobileMenu").classList.toggle("hidden");
+        };
+
+        window.openDeploymentModal = function() {
+            playClickSound();
+            document.getElementById("deploymentModal").classList.remove("hidden");
+        };
+
+        window.closeDeploymentModal = function() {
+            document.getElementById("deploymentModal").classList.add("hidden");
+        };
+
+        function escapeHtml(str) {
+            if (!str) return "";
+            return str.replace(/[&<>"']/g, function(m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+            });
+        }
+
+        // تهيئة التطبيق عند اكتمال تحميل الصفحة
+        window.addEventListener("DOMContentLoaded", () => {
+            initMapPills();
+            selectRegion("riyadh");
+            enterMuseumHall(0);
+            renderTimelineStage(0);
+            renderLoyaltyWall();
+            syncPledgesFromFirestore();
+        });
+    </script>
+</body>
+</html>
